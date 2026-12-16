@@ -49,3 +49,6 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.item.setting.api.RecipeRemainderProvider` | `com.digi.fqsl.item.api.RecipeRemainderProvider` |
 | `org.quiltmc.qsl.item.setting.api.RecipeRemainderLocation` | `com.digi.fqsl.item.api.RecipeRemainderLocation` |
 | `QuiltItemSettings.customDamage`, `equipmentSlot` | Fabric API's `Item.Properties.customDamage`, `equipmentSlot` |
+| `org.quiltmc.qsl.block.entity.api.QuiltBlockEntity` | `com.digi.fqsl.blockentity.api.SyncedBlockEntity` |
+| `QuiltBlockEntityType.addSupportedBlock` | Fabric API's `BlockEntityType.addValidBlock` |
+| `org.quiltmc.qsl.block.entity.api.QuiltBlockEntityTypeBuilder` | Vanilla's `BlockEntityType` constructor or Fabric's `FabricBlockEntityTypeBuilder` |

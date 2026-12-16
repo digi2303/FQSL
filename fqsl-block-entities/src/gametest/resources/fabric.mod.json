@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-block-entities-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Block Entities Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.blockentity.test.ExampleBlockEntities"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.blockentity.test.BlockEntitySyncTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.blockentity.test.ClientBlockEntitySyncTest"
+		]
+	},
+	"depends": {
+		"fqsl-block-entities": "*"
+	}
+}

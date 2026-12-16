@@ -17,6 +17,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Command Extensions](modules/command-extensions.md) | Command arguments only the server needs to understand, so players without your mod can use your commands. |
 | [Data Fixers](modules/datafixers.md) | Upgrade saved worlds when your mod renames blocks, items or biomes. |
 | [Item Extensions](modules/item-extensions.md) | Projectile events, modded bows and crossbows that work like vanilla ones, recipe remainders for every workstation, and custom item settings. |
+| [Block Entities](modules/block-entities.md) | Send a block entity's data to the players who can see it with one call. |
 
 ## More pages
 
