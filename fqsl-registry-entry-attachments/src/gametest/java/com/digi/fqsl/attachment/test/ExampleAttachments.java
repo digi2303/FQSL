@@ -21,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -44,6 +45,10 @@ public final class ExampleAttachments implements ModInitializer {
 			.builder(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath("example", "glow"), Glow.CODEC)
 			.build();
 
+	public static final RegistryEntryAttachment<GameEvent, Integer> LOUDNESS = RegistryEntryAttachment
+			.intBuilder(BuiltInRegistries.GAME_EVENT, Identifier.fromNamespaceAndPath("example", "loudness"))
+			.build();
+
 	public static final RegistryEntryAttachment<Item, Float> SHINE = RegistryEntryAttachment
 			.floatRangeBuilder(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath("example", "shine"), 0, 1)
 			.side(RegistryEntryAttachment.Side.CLIENT)
@@ -53,6 +58,7 @@ public final class ExampleAttachments implements ModInitializer {
 	public void onInitialize() {
 		WEIGHT.put(Blocks.STONE, 50);
 		WEIGHT.put(Blocks.DIRT, 1);
+		LOUDNESS.put(GameEvent.EAT.value(), 5);
 
 		ResourceLoader.registerBuiltinPack(
 				Identifier.fromNamespaceAndPath("example", "replace_values"),

@@ -28,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
@@ -83,6 +84,17 @@ public final class AttachmentTests {
 	public void replaceDropsLowerPriorityValues(GameTestHelper helper) {
 		helper.assertValueEqual(ExampleAttachments.HARDNESS_LEVEL.get(Blocks.STONE), Optional.empty(), "stone hardness level");
 		helper.assertValueEqual(ExampleAttachments.HARDNESS_LEVEL.get(Blocks.DIRT), Optional.of(3), "dirt hardness level");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void equalEntriesKeepSeparateValues(GameTestHelper helper) {
+		GameEvent eat = GameEvent.EAT.value();
+		GameEvent step = GameEvent.STEP.value();
+
+		helper.assertTrue(eat.equals(step), "This test needs two game events that are equal records");
+		helper.assertValueEqual(ExampleAttachments.LOUDNESS.get(eat), Optional.of(5), "eat loudness");
+		helper.assertValueEqual(ExampleAttachments.LOUDNESS.get(step), Optional.empty(), "step loudness");
 		helper.succeed();
 	}
 

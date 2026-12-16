@@ -17,7 +17,7 @@
 package com.digi.fqsl.attachment.impl;
 
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.SequencedMap;
@@ -30,7 +30,7 @@ import net.minecraft.tags.TagKey;
 
 @ApiStatus.Internal
 public final class AttachmentValues<R, V> {
-	private final Map<R, V> entries = new HashMap<>();
+	private final Map<R, V> entries = new IdentityHashMap<>();
 	private final SequencedMap<TagKey<R>, V> tags = new LinkedHashMap<>();
 
 	public void put(R entry, V value) {

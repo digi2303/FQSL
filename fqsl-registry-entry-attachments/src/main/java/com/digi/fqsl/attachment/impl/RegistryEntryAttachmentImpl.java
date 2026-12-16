@@ -16,10 +16,11 @@
  */
 package com.digi.fqsl.attachment.impl;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.Codec;
@@ -44,7 +45,7 @@ public final class RegistryEntryAttachmentImpl<R, V> implements RegistryEntryAtt
 	private final DefaultValueProvider<R, V> defaultValue;
 	private final AttachmentValues<R, V> codeValues = new AttachmentValues<>();
 	private volatile AttachmentValues<R, V> dataValues = new AttachmentValues<>();
-	private final Map<R, Optional<V>> cache = new ConcurrentHashMap<>();
+	private final Map<R, Optional<V>> cache = Collections.synchronizedMap(new IdentityHashMap<>());
 
 	public RegistryEntryAttachmentImpl(Registry<R> registry, Identifier id, Codec<V> codec, StreamCodec<? super RegistryFriendlyByteBuf, V> streamCodec, Side side, DefaultValueProvider<R, V> defaultValue) {
 		this.registry = registry;
