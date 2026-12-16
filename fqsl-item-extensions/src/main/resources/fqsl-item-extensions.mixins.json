@@ -1,0 +1,33 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.item.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractFurnaceBlockEntityMixin",
+		"AbstractSkeletonMixin",
+		"BrewingStandBlockEntityMixin",
+		"CrossbowAttackMixin",
+		"ItemMixin",
+		"ItemPropertiesMixin",
+		"LoomResultSlotMixin",
+		"PiglinAiMixin",
+		"PiglinMixin",
+		"PillagerMixin",
+		"ProjectileUtilMixin",
+		"ProjectileWeaponItemMixin",
+		"RangedBowAttackGoalMixin",
+		"RangedCrossbowAttackGoalMixin",
+		"SmithingMenuMixin",
+		"StonecutterResultSlotMixin"
+	],
+	"client": [
+		"client.AbstractClientPlayerMixin",
+		"client.AbstractSkeletonRendererMixin",
+		"client.AvatarRendererMixin",
+		"client.FirstPersonHandsAndItemsMixin",
+		"client.FirstPersonHandsAndItemsRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

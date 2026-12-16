@@ -1,0 +1,43 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-item-extensions",
+	"version": "${version}",
+	"name": "FQSL Item Extensions",
+	"description": "Projectile events for bows and crossbows, modded bows and crossbows that mobs and the game treat like vanilla ones, recipe remainders for every workstation, and custom item settings.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"mixins": [
+		"fqsl-item-extensions.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-item-api-v1": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		},
+		"loom:injected_interfaces": {
+			"net/minecraft/world/item/Item$Properties": [
+				"com/digi/fqsl/item/api/FqslItemProperties"
+			]
+		}
+	}
+}

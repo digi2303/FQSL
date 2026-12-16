@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-item-extensions-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Item Extensions Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.item.test.ExampleItems"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.item.test.ItemExtensionTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.item.test.ClientItemExtensionTest"
+		]
+	},
+	"depends": {
+		"fqsl-item-extensions": "*"
+	}
+}

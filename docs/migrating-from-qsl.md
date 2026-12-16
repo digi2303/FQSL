@@ -41,3 +41,11 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `QuiltDataFixes.registerClientFixer` | `ModDataFixers.registerFixer` |
 | `org.quiltmc.qsl.datafixerupper.api.QuiltDataFixerBuilder` | Vanilla's `DataFixerBuilder` |
 | `org.quiltmc.qsl.datafixerupper.api.SimpleFixes` | `com.digi.fqsl.datafixer.api.SimpleFixes` |
+| `org.quiltmc.qsl.item.extensions.api.bow.BowShotProjectileEvents` | `com.digi.fqsl.item.api.ProjectileWeaponEvents.MODIFY_PROJECTILE` |
+| `org.quiltmc.qsl.item.extensions.api.crossbow.CrossbowShotProjectileEvents` | `com.digi.fqsl.item.api.ProjectileWeaponEvents.MODIFY_PROJECTILE` |
+| `ProjectileModifyingBowItem`, `ProjectileModifyingCrossbowItem` | Implement `ProjectileWeaponEvents.ModifyProjectile` on your item |
+| `BOW_REPLACE_SHOT_PROJECTILE`, `CROSSBOW_REPLACE_SHOT_PROJECTILE` | Override `createProjectile` in your weapon item |
+| `org.quiltmc.qsl.item.setting.api.CustomItemSetting` | `com.digi.fqsl.item.api.CustomItemSetting` |
+| `org.quiltmc.qsl.item.setting.api.RecipeRemainderProvider` | `com.digi.fqsl.item.api.RecipeRemainderProvider` |
+| `org.quiltmc.qsl.item.setting.api.RecipeRemainderLocation` | `com.digi.fqsl.item.api.RecipeRemainderLocation` |
+| `QuiltItemSettings.customDamage`, `equipmentSlot` | Fabric API's `Item.Properties.customDamage`, `equipmentSlot` |

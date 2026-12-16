@@ -16,6 +16,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Entity Spawn Data](modules/entity-spawn-data.md) | Send extra data with an entity, ready on the client before its first tick. |
 | [Command Extensions](modules/command-extensions.md) | Command arguments only the server needs to understand, so players without your mod can use your commands. |
 | [Data Fixers](modules/datafixers.md) | Upgrade saved worlds when your mod renames blocks, items or biomes. |
+| [Item Extensions](modules/item-extensions.md) | Projectile events, modded bows and crossbows that work like vanilla ones, recipe remainders for every workstation, and custom item settings. |
 
 ## More pages
 

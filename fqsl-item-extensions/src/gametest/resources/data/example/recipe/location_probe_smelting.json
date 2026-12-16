@@ -1,0 +1,8 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 1,
+	"ingredient": "example:location_probe",
+	"result": {
+		"id": "minecraft:iron_nugget"
+	}
+}
