@@ -1,0 +1,14 @@
+pluginManagement {
+	includeBuild("build-logic")
+
+	repositories {
+		gradlePluginPortal()
+		mavenCentral()
+		maven("https://maven.fabricmc.net/")
+	}
+}
+
+rootProject.name = "fabricated-quilt-standard-libraries"
+
+include("fqsl-base")
+include("fqsl")
