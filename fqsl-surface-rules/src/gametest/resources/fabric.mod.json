@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-surface-rules-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Surface Rules Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.surface.test.ExampleSurfaceRules"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.surface.test.SurfaceRuleTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.surface.test.ClientSurfaceRuleTest"
+		]
+	},
+	"depends": {
+		"fqsl-surface-rules": "*"
+	}
+}

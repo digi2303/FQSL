@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-surface-rules",
+	"version": "${version}",
+	"name": "FQSL Surface Rules",
+	"description": "Add material rules to the Overworld, the Nether, the End and modded dimensions without replacing what other mods and data packs added.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.surface.impl.SurfaceRulesInit"
+		]
+	},
+	"mixins": [
+		"fqsl-surface-rules.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-lifecycle-events-v1": "*",
+		"fabric-registry-sync-v0": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

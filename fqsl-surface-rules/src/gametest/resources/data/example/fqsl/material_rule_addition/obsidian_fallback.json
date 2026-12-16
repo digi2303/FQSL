@@ -1,0 +1,8 @@
+{
+	"settings": ["minecraft:end"],
+	"rule": {
+		"type": "minecraft:block",
+		"result_state": "minecraft:obsidian"
+	},
+	"append": true
+}

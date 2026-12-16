@@ -84,3 +84,20 @@ Path: `data/fqsl/attachments/minecraft/game_event/sculk_frequency.json`. Each va
 	}
 }
 ```
+
+## Surface rules
+
+Path: `data/<namespace>/fqsl/material_rule_addition/<path>.json`. Module: [Surface Rules](modules/surface-rules.md).
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `settings` | id, list of ids, or tag | required | The noise settings, from `worldgen/noise_settings`, whose dimensions get the rule. |
+| `rule` | material rule, or id | required | The rule to add, written inline or as the id of a file in `worldgen/material_rule`. |
+| `append` | boolean | `false` | Put the rule after the original rule instead of before every other rule. |
+
+```json
+{
+	"settings": ["minecraft:overworld", "minecraft:large_biomes"],
+	"rule": "example:red_sand_peaks"
+}
+```

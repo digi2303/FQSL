@@ -19,3 +19,7 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `BlockContentRegistries.FLATTENABLE`, `STRIPPABLE` | The `minecraft:block_transformer` registry, or Fabric's `BlockTransformerEvents` |
 | `BlockContentRegistries.OXIDIZABLE`, `WAXABLE` | Fabric's `OxidizableBlocksRegistry` |
 | `org.quiltmc.qsl.item.content.registry.api.ItemContentRegistries` | The `minecraft:compostable` and `minecraft:cooking_fuel` item components |
+| `org.quiltmc.qsl.worldgen.surface_rule.api.SurfaceRuleEvents` | `com.digi.fqsl.surface.api.SurfaceRuleEvents` |
+| `SurfaceRuleContext.identifier()`, `resourceManager()` | `SurfaceRuleContext.settings()`, `registries()` |
+| `SurfaceRules.MaterialRule`, `SurfaceRules` | `MaterialRule`, `MaterialRules` |
+| `SurfaceRuleEvents.MODIFY_*_DATA`, `AddMaterialRuleCallback` | The `fqsl:material_rule_addition` registry |
