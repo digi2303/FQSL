@@ -37,3 +37,7 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.command.api.CommandRegistrationCallback` | Fabric API's `CommandRegistrationCallback` |
 | `org.quiltmc.qsl.command.api.EntitySelectorOptionRegistry` | Fabric API's `EntitySelectorOptionRegistry` |
 | `org.quiltmc.qsl.command.api.client.ClientCommandManager` | Fabric API's `ClientCommandManager` |
+| `org.quiltmc.qsl.datafixerupper.api.QuiltDataFixes` | `com.digi.fqsl.datafixer.api.ModDataFixers` |
+| `QuiltDataFixes.registerClientFixer` | `ModDataFixers.registerFixer` |
+| `org.quiltmc.qsl.datafixerupper.api.QuiltDataFixerBuilder` | Vanilla's `DataFixerBuilder` |
+| `org.quiltmc.qsl.datafixerupper.api.SimpleFixes` | `com.digi.fqsl.datafixer.api.SimpleFixes` |

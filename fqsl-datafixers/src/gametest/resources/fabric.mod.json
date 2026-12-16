@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-datafixers-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Data Fixers Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.datafixer.test.ExampleDataFixers"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.datafixer.test.DataFixerTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.datafixer.test.ClientDataFixerTest"
+		]
+	},
+	"depends": {
+		"fqsl-datafixers": "*"
+	}
+}

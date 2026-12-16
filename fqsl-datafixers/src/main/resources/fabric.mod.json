@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-datafixers",
+	"version": "${version}",
+	"name": "FQSL Data Fixers",
+	"description": "Upgrade saved data when your mod renames or restructures things, the same way Minecraft upgrades worlds between versions.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"accessWidener": "fqsl-datafixers.classtweaker",
+	"mixins": [
+		"fqsl-datafixers.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}
