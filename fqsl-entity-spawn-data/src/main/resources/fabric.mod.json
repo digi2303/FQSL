@@ -1,0 +1,46 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-entity-spawn-data",
+	"version": "${version}",
+	"name": "FQSL Entity Spawn Data",
+	"description": "Send extra data with an entity when it spawns on a client, ready before its first tick.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.spawndata.impl.EntitySpawnDataInit"
+		],
+		"client": [
+			"com.digi.fqsl.spawndata.impl.client.EntitySpawnDataClientInit"
+		]
+	},
+	"mixins": [
+		"fqsl-entity-spawn-data.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-networking-api-v1": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

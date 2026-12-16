@@ -27,3 +27,6 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `MultipartEntity.qsl$getEntityParts()` | `MultipartEntity.getEntityParts()` |
 | `org.quiltmc.qsl.entity.multipart.api.AbstractEntityPart` | `com.digi.fqsl.multipart.api.AbstractEntityPart` |
 | Setting part ids in `onSpawnPacket` | Nothing, FQSL sets them |
+| `org.quiltmc.qsl.entity.extensions.api.networking.QuiltExtendedSpawnDataEntity` | `com.digi.fqsl.spawndata.api.ExtendedSpawnDataEntity` |
+| `QuiltExtendedSpawnDataEntity.createExtendedPacket` | Nothing, FQSL adds the data to every spawn bundle |
+| `org.quiltmc.qsl.entity.extensions.api.networking.QuiltTrackedDataHandlerRegistry` | Fabric API's `FabricEntityDataRegistry` |

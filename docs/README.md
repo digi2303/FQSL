@@ -13,6 +13,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Content Registries](modules/content-registries.md) | Data driven flammability, sculk sensor frequencies and enchanting table boosters. |
 | [Surface Rules](modules/surface-rules.md) | Add material rules to a dimension without replacing what other mods and data packs added. |
 | [Multipart Entities](modules/multipart-entities.md) | Entities with several hitboxes, like the ender dragon. |
+| [Entity Spawn Data](modules/entity-spawn-data.md) | Send extra data with an entity, ready on the client before its first tick. |
 
 ## More pages
 

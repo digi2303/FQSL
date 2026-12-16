@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.spawndata.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ServerEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
