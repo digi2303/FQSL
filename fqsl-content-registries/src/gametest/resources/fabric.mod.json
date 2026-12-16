@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-content-registries-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Content Registries Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.content.test.ExampleContent"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.content.test.ContentRegistryTests"
+		]
+	},
+	"depends": {
+		"fqsl-content-registries": "*",
+		"fabric-content-registries-v0": "*"
+	}
+}

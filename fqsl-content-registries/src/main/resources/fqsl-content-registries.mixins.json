@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.content.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"EnchantmentMenuMixin",
+		"FireBlockMixin",
+		"VibrationSystemMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

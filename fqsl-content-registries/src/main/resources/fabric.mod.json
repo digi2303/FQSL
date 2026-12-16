@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-content-registries",
+	"version": "${version}",
+	"name": "FQSL Content Registries",
+	"description": "Data driven flammability, sculk sensor frequencies and enchanting table boosters.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.content.impl.ContentRegistriesInit"
+		]
+	},
+	"mixins": [
+		"fqsl-content-registries.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fqsl-registry-entry-attachments": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

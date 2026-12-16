@@ -13,4 +13,5 @@ rootProject.name = "fabricated-quilt-standard-libraries"
 include("fqsl-base")
 include("fqsl-recipe-api")
 include("fqsl-registry-entry-attachments")
+include("fqsl-content-registries")
 include("fqsl")

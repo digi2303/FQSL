@@ -40,3 +40,47 @@ As an array, each element is an object:
 }
 ```
 
+## Content registries
+
+These are registry entry attachments, so they use the format above. Module: [Content Registries](modules/content-registries.md).
+
+### Flammable
+
+Path: `data/fqsl/attachments/minecraft/block/flammable.json`. Each value is an object:
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `ignite_odds` | int, 0 or more | required | How likely fire spreads onto air next to the block. |
+| `burn_odds` | int, 0 or more | required | How likely the block burns away. |
+
+```json
+{
+	"values": {
+		"minecraft:stone": { "ignite_odds": 5, "burn_odds": 20 }
+	}
+}
+```
+
+### Enchanting booster
+
+Path: `data/fqsl/attachments/minecraft/block/enchanting_booster.json`. Each value is a number from 0 to 15, the number of bookshelves the block counts as.
+
+```json
+{
+	"values": {
+		"minecraft:diamond_block": 7.5
+	}
+}
+```
+
+### Sculk frequency
+
+Path: `data/fqsl/attachments/minecraft/game_event/sculk_frequency.json`. Each value is an integer from 1 to 15.
+
+```json
+{
+	"values": {
+		"minecraft:eat": 3
+	}
+}
+```

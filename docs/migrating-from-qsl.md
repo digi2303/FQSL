@@ -13,3 +13,9 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.registry.attachment.api.RegistryEntryAttachment` | `com.digi.fqsl.attachment.api.RegistryEntryAttachment` |
 | `RegistryEntryAttachment.Side.BOTH` | `RegistryEntryAttachment.Side.COMMON` |
 | `RegistryEntryAttachment.dispatchedBuilder`, `longBuilder`, `doubleBuilder` | `RegistryEntryAttachment.builder` with your own codec |
+| `org.quiltmc.qsl.block.content.registry.api.BlockContentRegistries.FLAMMABLE` | `com.digi.fqsl.content.api.BlockContentRegistries.FLAMMABLE` |
+| `FlammableBlockEntry.burn()`, `spread()` | `FlammableBlockEntry.igniteOdds()`, `burnOdds()` |
+| `BlockContentRegistries.ENCHANTING_BOOSTERS`, `EnchantingBooster` | `BlockContentRegistries.ENCHANTING_BOOSTER` with a float |
+| `BlockContentRegistries.FLATTENABLE`, `STRIPPABLE` | The `minecraft:block_transformer` registry, or Fabric's `BlockTransformerEvents` |
+| `BlockContentRegistries.OXIDIZABLE`, `WAXABLE` | Fabric's `OxidizableBlocksRegistry` |
+| `org.quiltmc.qsl.item.content.registry.api.ItemContentRegistries` | The `minecraft:compostable` and `minecraft:cooking_fuel` item components |
