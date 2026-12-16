@@ -1,0 +1,11 @@
+{
+	"values": {
+		"minecraft:glowstone": {
+			"level": 15,
+			"pulsing": true
+		},
+		"minecraft:sea_lantern": {
+			"level": 12
+		}
+	}
+}

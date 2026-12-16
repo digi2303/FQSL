@@ -1,0 +1,133 @@
+/*
+ * Copyright 2021 The Quilt Project
+ * Copyright 2026 digi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.digi.fqsl.attachment.test;
+
+import java.util.Map;
+import java.util.Optional;
+
+import io.netty.buffer.Unpooled;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+
+import com.digi.fqsl.attachment.api.RegistryEntryAttachment;
+import com.digi.fqsl.attachment.impl.AttachmentSyncPayload;
+
+public final class AttachmentTests {
+	@GameTest
+	public void codeValueIsUsed(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.STONE), Optional.of(50), "stone weight");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void dataPackValueBeatsCodeValue(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.DIRT), Optional.of(7), "dirt weight");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void tagValueAppliesToTaggedEntries(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.BIRCH_LOG), Optional.of(4), "birch log weight");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void entryValueBeatsTagValue(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.OAK_LOG), Optional.of(9), "oak log weight");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void defaultValueFillsTheRest(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.GLASS), Optional.of(10), "glass weight");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void customCodecValuesLoad(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.GLOW.get(Blocks.GLOWSTONE), Optional.of(new Glow(15, true)), "glowstone glow");
+		helper.assertValueEqual(ExampleAttachments.GLOW.get(Blocks.SEA_LANTERN), Optional.of(new Glow(12, false)), "sea lantern glow");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void entriesListOnlyExplicitValues(GameTestHelper helper) {
+		helper.assertTrue(ExampleAttachments.WEIGHT.entries().anyMatch(entry -> entry.entry() == Blocks.STONE), "Stone is missing from the entries");
+		helper.assertFalse(ExampleAttachments.WEIGHT.entries().anyMatch(entry -> entry.entry() == Blocks.GLASS), "Glass only has the default value but is listed");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void replaceDropsLowerPriorityValues(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.HARDNESS_LEVEL.get(Blocks.STONE), Optional.empty(), "stone hardness level");
+		helper.assertValueEqual(ExampleAttachments.HARDNESS_LEVEL.get(Blocks.DIRT), Optional.of(3), "dirt hardness level");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void attachmentCanBeLookedUpById(GameTestHelper helper) {
+		Optional<RegistryEntryAttachment<Block, Integer>> found = RegistryEntryAttachment.get(ExampleAttachments.WEIGHT.registry(), ExampleAttachments.WEIGHT.id());
+		helper.assertValueEqual(found, Optional.of(ExampleAttachments.WEIGHT), "attachment");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void dynamicRegistriesAreRejected(GameTestHelper helper) {
+		var biomes = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME);
+		RegistryEntryAttachment.Builder<?, Boolean> builder = RegistryEntryAttachment.booleanBuilder(biomes, Identifier.fromNamespaceAndPath("example", "rainy"));
+
+		try {
+			builder.build();
+		} catch (IllegalArgumentException expected) {
+			helper.succeed();
+			return;
+		}
+
+		helper.fail("An attachment on the biome registry was accepted");
+	}
+
+	@GameTest
+	public void syncPayloadRoundTrips(GameTestHelper helper) {
+		RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+
+		try {
+			AttachmentSyncPayload sent = AttachmentSyncPayload.fromDataValues();
+			AttachmentSyncPayload.CODEC.encode(buf, sent);
+			AttachmentSyncPayload received = AttachmentSyncPayload.CODEC.decode(buf);
+
+			AttachmentSyncPayload.Synced<?, ?> weight = received.attachments().stream()
+					.filter(synced -> synced.attachment() == ExampleAttachments.WEIGHT)
+					.findFirst()
+					.orElseThrow(() -> helper.assertionException(Component.literal("The weight attachment wasn't synced")));
+
+			helper.assertValueEqual(weight.values().entries(), Map.of(Blocks.DIRT, 7, Blocks.OAK_LOG, 9), "synced entries");
+			helper.assertFalse(received.attachments().stream().anyMatch(synced -> synced.attachment() == ExampleAttachments.HARDNESS_LEVEL), "A server-only attachment was synced");
+		} finally {
+			buf.release();
+		}
+
+		helper.succeed();
+	}
+}

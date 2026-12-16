@@ -10,3 +10,6 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.recipe.api.RecipeManagerHelper.registerStaticRecipe` | `com.digi.fqsl.recipe.api.RecipeManagerHelper.registerStaticRecipe` |
 | `RecipeManagerHelper.addRecipes`, `modifyRecipes`, `removeRecipes` | Register on `RecipeLoadingEvents.ADD`, `MODIFY`, `REMOVE` |
 | `org.quiltmc.qsl.recipe.api.data.RecipeData` | Build `Recipe` objects with `RecipeView.registries()` |
+| `org.quiltmc.qsl.registry.attachment.api.RegistryEntryAttachment` | `com.digi.fqsl.attachment.api.RegistryEntryAttachment` |
+| `RegistryEntryAttachment.Side.BOTH` | `RegistryEntryAttachment.Side.COMMON` |
+| `RegistryEntryAttachment.dispatchedBuilder`, `longBuilder`, `doubleBuilder` | `RegistryEntryAttachment.builder` with your own codec |

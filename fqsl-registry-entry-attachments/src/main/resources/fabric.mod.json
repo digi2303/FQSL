@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-registry-entry-attachments",
+	"version": "${version}",
+	"name": "FQSL Registry Entry Attachments",
+	"description": "Attach data pack driven values to blocks, items and other registry entries.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.attachment.impl.RegistryEntryAttachmentsInit"
+		],
+		"client": [
+			"com.digi.fqsl.attachment.impl.client.RegistryEntryAttachmentsClientInit"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-resource-loader-v1": "*",
+		"fabric-lifecycle-events-v1": "*",
+		"fabric-networking-api-v1": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

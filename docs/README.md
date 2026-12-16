@@ -8,6 +8,7 @@ New here? Read [Getting started](getting-started.md) first.
 
 | Module | What it does |
 |---|---|
+| [Registry Entry Attachments](modules/registry-entry-attachments.md) | Attach data pack driven values to blocks, items and other registry entries. |
 | [Recipe API](modules/recipe-api.md) | Add, replace and remove recipes from code while data packs load. |
 
 ## More pages

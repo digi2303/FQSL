@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-registry-entry-attachments-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Registry Entry Attachments Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.attachment.test.ExampleAttachments"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.attachment.test.AttachmentTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.attachment.test.ClientAttachmentTest"
+		]
+	},
+	"depends": {
+		"fqsl-registry-entry-attachments": "*"
+	}
+}

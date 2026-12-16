@@ -1,0 +1,21 @@
+{
+	"values": [
+		{
+			"id": "minecraft:dirt",
+			"value": 7
+		},
+		{
+			"id": "minecraft:oak_log",
+			"value": 9
+		},
+		{
+			"id": "#minecraft:logs",
+			"value": 4
+		},
+		{
+			"id": "othermod:heavy_block",
+			"value": 99,
+			"required": false
+		}
+	]
+}
