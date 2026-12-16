@@ -1,6 +1,6 @@
 # Getting started
 
-FQSL targets Minecraft 26.4 with Fabric Loader 0.20.1 or newer and Fabric API 0.169.4+26.4 or newer, on Java 25.
+FQSL runs on newer versions of Minecraft with Fabric Loader and Fabric API. [Compatibility](compatibility.md) lists the exact versions each release needs.
 
 ## Adding the repository
 

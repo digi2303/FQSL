@@ -1,6 +1,6 @@
 # Fabricated Quilt Standard Libraries
 
-FQSL brings the parts of the [Quilt Standard Libraries](https://github.com/QuiltMC/quilt-standard-libraries) that Fabric API doesn't have to Fabric on Minecraft 26.4. Every module is built on top of Fabric API instead of next to it: events are Fabric events, networking is Fabric networking, and anything Fabric already does is left to Fabric.
+FQSL brings the parts of the [Quilt Standard Libraries](https://github.com/QuiltMC/quilt-standard-libraries) that Fabric API doesn't have to Fabric on newer versions of Minecraft. Every module is built on top of Fabric API instead of next to it: events are Fabric events, networking is Fabric networking, and anything Fabric already does is left to Fabric.
 
 FQSL isn't affiliated with or endorsed by QuiltMC.
 
