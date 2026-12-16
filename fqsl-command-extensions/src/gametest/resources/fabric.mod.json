@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-command-extensions-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Command Extensions Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.command.test.ExampleCommands"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.command.test.CommandExtensionTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.command.test.ClientCommandExtensionTest"
+		]
+	},
+	"depends": {
+		"fqsl-command-extensions": "*",
+		"fabric-command-api-v2": "*"
+	}
+}

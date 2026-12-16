@@ -14,6 +14,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Surface Rules](modules/surface-rules.md) | Add material rules to a dimension without replacing what other mods and data packs added. |
 | [Multipart Entities](modules/multipart-entities.md) | Entities with several hitboxes, like the ender dragon. |
 | [Entity Spawn Data](modules/entity-spawn-data.md) | Send extra data with an entity, ready on the client before its first tick. |
+| [Command Extensions](modules/command-extensions.md) | Command arguments only the server needs to understand, so players without your mod can use your commands. |
 
 ## More pages
 

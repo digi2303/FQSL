@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-command-extensions",
+	"version": "${version}",
+	"name": "FQSL Command Extensions",
+	"description": "Command arguments that only the server needs to understand, so players without your mod can still use your commands.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"mixins": [
+		"fqsl-command-extensions.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-command-api-v2": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

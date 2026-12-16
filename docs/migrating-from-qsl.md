@@ -30,3 +30,10 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.entity.extensions.api.networking.QuiltExtendedSpawnDataEntity` | `com.digi.fqsl.spawndata.api.ExtendedSpawnDataEntity` |
 | `QuiltExtendedSpawnDataEntity.createExtendedPacket` | Nothing, FQSL adds the data to every spawn bundle |
 | `org.quiltmc.qsl.entity.extensions.api.networking.QuiltTrackedDataHandlerRegistry` | Fabric API's `FabricEntityDataRegistry` |
+| `org.quiltmc.qsl.command.api.ServerArgumentType.register(...)` | Implement `com.digi.fqsl.command.api.ServerArgument` |
+| `org.quiltmc.qsl.command.api.ArgumentTypeFallbackProvider` | `ServerArgument.fallback()` |
+| `org.quiltmc.qsl.command.api.EnumArgumentType.enumConstant(Class)` | `com.digi.fqsl.command.api.EnumArgument.enumArgument(Class)` |
+| `EnumArgumentType.getEnumConstant(context, name, Class)` | `EnumArgument.getEnum(context, name, Class)` |
+| `org.quiltmc.qsl.command.api.CommandRegistrationCallback` | Fabric API's `CommandRegistrationCallback` |
+| `org.quiltmc.qsl.command.api.EntitySelectorOptionRegistry` | Fabric API's `EntitySelectorOptionRegistry` |
+| `org.quiltmc.qsl.command.api.client.ClientCommandManager` | Fabric API's `ClientCommandManager` |
