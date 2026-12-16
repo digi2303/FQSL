@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-multipart-entities",
+	"version": "${version}",
+	"name": "FQSL Multipart Entities",
+	"description": "Entities made of several hitboxes, like the ender dragon, that you can hit, shoot and look up like any other entity.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"mixins": [
+		"fqsl-multipart-entities.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

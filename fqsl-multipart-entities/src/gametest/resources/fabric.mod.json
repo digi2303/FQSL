@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-multipart-entities-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Multipart Entities Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.multipart.test.ExampleMultipartEntities"
+		],
+		"client": [
+			"com.digi.fqsl.multipart.test.ExampleMultipartEntitiesClient"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.multipart.test.MultipartEntityTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.multipart.test.ClientMultipartEntityTest"
+		]
+	},
+	"depends": {
+		"fqsl-multipart-entities": "*",
+		"fabric-object-builder-api-v1": "*"
+	}
+}

@@ -23,3 +23,7 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `SurfaceRuleContext.identifier()`, `resourceManager()` | `SurfaceRuleContext.settings()`, `registries()` |
 | `SurfaceRules.MaterialRule`, `SurfaceRules` | `MaterialRule`, `MaterialRules` |
 | `SurfaceRuleEvents.MODIFY_*_DATA`, `AddMaterialRuleCallback` | The `fqsl:material_rule_addition` registry |
+| `org.quiltmc.qsl.entity.multipart.api.MultipartEntity` | `com.digi.fqsl.multipart.api.MultipartEntity` |
+| `MultipartEntity.qsl$getEntityParts()` | `MultipartEntity.getEntityParts()` |
+| `org.quiltmc.qsl.entity.multipart.api.AbstractEntityPart` | `com.digi.fqsl.multipart.api.AbstractEntityPart` |
+| Setting part ids in `onSpawnPacket` | Nothing, FQSL sets them |

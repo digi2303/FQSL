@@ -12,6 +12,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Recipe API](modules/recipe-api.md) | Add, replace and remove recipes from code while data packs load. |
 | [Content Registries](modules/content-registries.md) | Data driven flammability, sculk sensor frequencies and enchanting table boosters. |
 | [Surface Rules](modules/surface-rules.md) | Add material rules to a dimension without replacing what other mods and data packs added. |
+| [Multipart Entities](modules/multipart-entities.md) | Entities with several hitboxes, like the ender dragon. |
 
 ## More pages
 

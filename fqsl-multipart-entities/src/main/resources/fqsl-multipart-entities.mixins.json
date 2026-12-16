@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.multipart.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"EnderDragonMixin",
+		"EnderDragonPartMixin",
+		"KineticWeaponMixin",
+		"LevelMixin",
+		"PlayerMixin",
+		"ServerLevelEntityCallbacksMixin",
+		"ServerLevelMixin"
+	],
+	"client": [
+		"client.ClientLevelEntityCallbacksMixin",
+		"client.EntityHitboxDebugRendererMixin",
+		"client.EntityRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
