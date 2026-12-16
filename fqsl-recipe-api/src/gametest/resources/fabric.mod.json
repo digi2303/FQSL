@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-recipe-api-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Recipe API Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.recipe.test.ExampleRecipes"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.recipe.test.RecipeLoadingTests"
+		]
+	},
+	"depends": {
+		"fqsl-recipe-api": "*"
+	}
+}

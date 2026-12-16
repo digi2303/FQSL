@@ -8,6 +8,7 @@ New here? Read [Getting started](getting-started.md) first.
 
 | Module | What it does |
 |---|---|
+| [Recipe API](modules/recipe-api.md) | Add, replace and remove recipes from code while data packs load. |
 
 ## More pages
 
