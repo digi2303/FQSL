@@ -2,11 +2,11 @@
 
 ## Versions
 
-FQSL follows new Minecraft releases. The part of the version after `+` is the Minecraft version a release is built for.
+FQSL follows new Minecraft releases. The part of the version after `+` is the Minecraft version line a release supports: `+26.4` works on 26.4 and 26.4.1.
 
 | FQSL | Minecraft | Fabric Loader | Fabric API | Java |
 |---|---|---|---|---|
-| 1.1.0+26.4 | 26.4.x | 0.20.1 or newer | 0.169.4+26.4 or newer | 25 or newer |
+| 1.1.0+26.4 | 26.4 and 26.4.1 | 0.20.1 or newer | 0.169.4+26.4 or newer on 26.4, 0.169.5+26.4.1 or newer on 26.4.1 | 25 or newer |
 | 1.0.0+26.4 | 26.4.x | 0.20.1 or newer | 0.169.4+26.4 or newer | 25 or newer |
 
 ## Other mods

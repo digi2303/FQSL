@@ -8,6 +8,15 @@ pluginManagement {
 	}
 }
 
+dependencyResolutionManagement {
+	versionCatalogs.configureEach {
+		if (name == "libs") {
+			providers.gradleProperty("fqsl.minecraft").orNull?.let { version("minecraft", it) }
+			providers.gradleProperty("fqsl.fabricApi").orNull?.let { version("fabric-api", it) }
+		}
+	}
+}
+
 rootProject.name = "fabricated-quilt-standard-libraries"
 
 include("fqsl-base")

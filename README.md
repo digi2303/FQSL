@@ -36,6 +36,12 @@ Each module with client tests also has a `runClientGameTest` task, which opens a
 ./gradlew :fqsl-resource-loader:runClientGameTest
 ```
 
+The build uses Minecraft 26.4.1. To build and test against 26.4 instead, pass its Minecraft and Fabric API versions:
+
+```
+./gradlew build runGameTest -Pfqsl.minecraft=26.4 -Pfqsl.fabricApi=0.169.4+26.4
+```
+
 ## License
 
 Apache-2.0. FQSL contains code derived from QSL; see [NOTICE](NOTICE).
