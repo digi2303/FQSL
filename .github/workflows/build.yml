@@ -18,4 +18,4 @@ jobs:
       - run: ./gradlew build runGameTest
       # Client game tests render with Mesa's software Vulkan driver and need no display.
       - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers
-      - run: ./gradlew runClientGameTest --no-parallel
+      - run: ./gradlew runClientGameTest
