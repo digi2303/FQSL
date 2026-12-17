@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-crash-reports-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Crash Reports Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.crash.test.ExampleCrashDetails"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.crash.test.CrashReportTests"
+		]
+	},
+	"depends": {
+		"fqsl-crash-reports": "*"
+	}
+}

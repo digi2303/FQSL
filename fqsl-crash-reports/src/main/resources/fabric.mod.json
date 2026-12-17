@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-crash-reports",
+	"version": "${version}",
+	"name": "FQSL Crash Reports",
+	"description": "Add your own details to crash reports: system details, extra sections, and details about the level, entity, block entity or block that crashed.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"mixins": [
+		"fqsl-crash-reports.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

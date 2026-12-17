@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.crash.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockEntityMixin",
+		"CrashReportMixin",
+		"CrashReportUtilMixin",
+		"EntityMixin",
+		"LevelMixin",
+		"SystemReportMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

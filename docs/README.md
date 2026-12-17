@@ -20,6 +20,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Block Entities](modules/block-entities.md) | Send a block entity's data to the players who can see it with one call. |
 | [Resource Loader](modules/resource-loader.md) | Add resource packs and data packs from code, built in memory, and run code around client resource reloads. |
 | [Status Effects](modules/status-effects.md) | Know why a status effect was removed, and make effects that milk, totems or commands can't remove. |
+| [Crash Reports](modules/crash-reports.md) | Add your own details to crash reports. |
 
 ## More pages
 
