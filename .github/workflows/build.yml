@@ -7,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -15,6 +16,6 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build runGameTest
-      - run: sudo apt-get update && sudo apt-get install -y xvfb
-      # Each client renders in software, so the clients run one at a time.
-      - run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" ./gradlew runClientGameTest --no-parallel
+      # Client game tests render with Mesa's software Vulkan driver and need no display.
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers
+      - run: ./gradlew runClientGameTest --no-parallel
