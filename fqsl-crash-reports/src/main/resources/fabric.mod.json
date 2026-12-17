@@ -3,7 +3,7 @@
 	"id": "fqsl-crash-reports",
 	"version": "${version}",
 	"name": "FQSL Crash Reports",
-	"description": "Add your own details to crash reports: system details, extra sections, and details about the level, entity, block entity or block that crashed.",
+	"description": "Add your own details to crash reports.",
 	"authors": [
 		"digi"
 	],

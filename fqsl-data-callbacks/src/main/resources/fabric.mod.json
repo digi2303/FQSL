@@ -3,7 +3,7 @@
 	"id": "fqsl-data-callbacks",
 	"version": "${version}",
 	"name": "FQSL Data Callbacks",
-	"description": "Event listeners and predicates defined in data packs, with codecs for your own listener types.",
+	"description": "Let data packs add listeners to your events, with predicates and codecs for your own listener types.",
 	"authors": [
 		"digi"
 	],

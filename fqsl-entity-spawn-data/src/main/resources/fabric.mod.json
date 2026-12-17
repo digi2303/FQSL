@@ -3,7 +3,7 @@
 	"id": "fqsl-entity-spawn-data",
 	"version": "${version}",
 	"name": "FQSL Entity Spawn Data",
-	"description": "Send extra data with an entity when it spawns on a client, ready before its first tick.",
+	"description": "Send extra data with an entity, ready on the client before its first tick.",
 	"authors": [
 		"digi"
 	],

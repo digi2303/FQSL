@@ -3,7 +3,7 @@
 	"id": "fqsl-command-extensions",
 	"version": "${version}",
 	"name": "FQSL Command Extensions",
-	"description": "Command arguments that only the server needs to understand, so players without your mod can still use your commands.",
+	"description": "Add command arguments only the server needs to understand, so players without your mod can use your commands.",
 	"authors": [
 		"digi"
 	],

@@ -97,7 +97,7 @@ This module reads no files of its own. Recipes you add are normal recipes and ca
 
 - A data pack recipe with the same key as one you add wins, and your `add` call does nothing. This lets data packs override code, the same way they override built-in recipes.
 - Adding the same key twice from code in one load throws `IllegalStateException`.
-- Removed recipes stay in the `minecraft:recipe` registry. They're only taken out of the recipe manager, which is what crafting, the recipe book, recipe unlocking and recipe syncing use. Advancements point at recipes through the registry, and every vanilla recipe has an advancement that unlocks it, so taking the entry out of the registry would make the reload fail. The visible effect: `/recipe give` still suggests and accepts a removed recipe's key, but the player can't craft it.
+- Removed recipes stay in the `minecraft:recipe` registry. They're only taken out of the recipe manager, which is what crafting, the recipe book, giving recipes to players and recipe syncing use. Advancements point at recipes through the registry, and every vanilla recipe has an advancement that gives it to players, so taking the entry out of the registry would make the reload fail. The visible effect: `/recipe give` still suggests and accepts a removed recipe's key, but the player can't craft it.
 - `registries()` in the `REMOVE` phase is the finished registry set of the server, while in `ADD` and `MODIFY` it's the set still being loaded. Both can look up tags.
 
 ## Differences from QSL

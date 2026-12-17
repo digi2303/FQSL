@@ -3,7 +3,7 @@
 	"id": "fqsl-entrypoint-events",
 	"version": "${version}",
 	"name": "FQSL Entrypoint Events",
-	"description": "Register Fabric event listeners from fabric.mod.json, without code that registers them.",
+	"description": "Register Fabric event listeners by listing them in fabric.mod.json.",
 	"authors": [
 		"digi"
 	],

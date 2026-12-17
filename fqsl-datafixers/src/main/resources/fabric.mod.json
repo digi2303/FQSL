@@ -3,7 +3,7 @@
 	"id": "fqsl-datafixers",
 	"version": "${version}",
 	"name": "FQSL Data Fixers",
-	"description": "Upgrade saved data when your mod renames or restructures things, the same way Minecraft upgrades worlds between versions.",
+	"description": "Upgrade saved worlds when your mod renames blocks, items or biomes.",
 	"authors": [
 		"digi"
 	],

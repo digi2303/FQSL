@@ -2,44 +2,6 @@
 
 Every JSON format FQSL reads from data packs and resource packs, with a full example of each.
 
-## Registry entry attachments
-
-Path: `data/<namespace>/attachments/<registry namespace>/<registry path>/<attachment path>.json`, or `assets/...` for client attachments. Module: [Registry Entry Attachments](modules/registry-entry-attachments.md).
-
-```json
-{
-	"replace": false,
-	"values": {
-		"minecraft:dirt": 7,
-		"#minecraft:logs": 4
-	}
-}
-```
-
-| Field | Type | Default | Meaning |
-|---|---|---|---|
-| `replace` | boolean | `false` | Drop the values that lower priority packs set for this attachment. |
-| `values` | object or array | required | The values. |
-
-As an object, each key is an entry id, or a tag id starting with `#`, and each value is the attachment's value.
-
-As an array, each element is an object:
-
-| Field | Type | Default | Meaning |
-|---|---|---|---|
-| `id` | string | required | Entry id, or tag id starting with `#`. |
-| `value` | any | required | The attachment's value. |
-| `required` | boolean | `true` | When `false`, an id that isn't in the registry is skipped without a warning. |
-
-```json
-{
-	"values": [
-		{ "id": "minecraft:oak_log", "value": 9 },
-		{ "id": "othermod:heavy_block", "value": 99, "required": false }
-	]
-}
-```
-
 ## Content registries
 
 These are registry entry attachments, so they use the format above. Module: [Content Registries](modules/content-registries.md).
@@ -85,23 +47,6 @@ Path: `data/fqsl/attachments/minecraft/game_event/sculk_frequency.json`. Each va
 }
 ```
 
-## Surface rules
-
-Path: `data/<namespace>/fqsl/material_rule_addition/<path>.json`. Module: [Surface Rules](modules/surface-rules.md).
-
-| Field | Type | Default | Meaning |
-|---|---|---|---|
-| `settings` | id, list of ids, or tag | required | The noise settings, from `worldgen/noise_settings`, whose dimensions get the rule. |
-| `rule` | material rule, or id | required | The rule to add, written inline or as the id of a file in `worldgen/material_rule`. |
-| `append` | boolean | `false` | Put the rule after the original rule instead of before every other rule. |
-
-```json
-{
-	"settings": ["minecraft:overworld", "minecraft:large_biomes"],
-	"rule": "example:red_sand_peaks"
-}
-```
-
 ## Data callbacks
 
 Path: `data/<namespace>/<source namespace>/<source path>/<path>.json`, where the source is the id a mod passed to `DynamicEventCallbackSource.create`. Module: [Data Callbacks](modules/data-callbacks.md).
@@ -132,5 +77,60 @@ The other fields depend on the type. Built-in predicates, for fields a listener 
 			{"type": "fqsl:not", "value": {"type": "example:is_item", "item": "minecraft:dirt"}}
 		]
 	}
+}
+```
+
+## Registry entry attachments
+
+Path: `data/<namespace>/attachments/<registry namespace>/<registry path>/<attachment path>.json`, or `assets/...` for client attachments. Module: [Registry Entry Attachments](modules/registry-entry-attachments.md).
+
+```json
+{
+	"replace": false,
+	"values": {
+		"minecraft:dirt": 7,
+		"#minecraft:logs": 4
+	}
+}
+```
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `replace` | boolean | `false` | Drop the values that lower priority packs set for this attachment. |
+| `values` | object or array | required | The values. |
+
+As an object, each key is an entry id, or a tag id starting with `#`, and each value is the attachment's value.
+
+As an array, each element is an object:
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `id` | string | required | Entry id, or tag id starting with `#`. |
+| `value` | any | required | The attachment's value. |
+| `required` | boolean | `true` | When `false`, an id that isn't in the registry is skipped without a warning. |
+
+```json
+{
+	"values": [
+		{ "id": "minecraft:oak_log", "value": 9 },
+		{ "id": "othermod:heavy_block", "value": 99, "required": false }
+	]
+}
+```
+
+## Surface rules
+
+Path: `data/<namespace>/fqsl/material_rule_addition/<path>.json`. Module: [Surface Rules](modules/surface-rules.md).
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `settings` | id, list of ids, or tag | required | The noise settings, from `worldgen/noise_settings`, whose dimensions get the rule. |
+| `rule` | material rule, or id | required | The rule to add, written inline or as the id of a file in `worldgen/material_rule`. |
+| `append` | boolean | `false` | Put the rule after the original rule instead of before every other rule. |
+
+```json
+{
+	"settings": ["minecraft:overworld", "minecraft:large_biomes"],
+	"rule": "example:red_sand_peaks"
 }
 ```

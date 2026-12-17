@@ -3,7 +3,7 @@
 	"id": "fqsl-multipart-entities",
 	"version": "${version}",
 	"name": "FQSL Multipart Entities",
-	"description": "Entities made of several hitboxes, like the ender dragon, that you can hit, shoot and look up like any other entity.",
+	"description": "Give entities several hitboxes, like the ender dragon.",
 	"authors": [
 		"digi"
 	],

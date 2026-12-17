@@ -3,7 +3,7 @@
 	"id": "fqsl-surface-rules",
 	"version": "${version}",
 	"name": "FQSL Surface Rules",
-	"description": "Add material rules to the Overworld, the Nether, the End and modded dimensions without replacing what other mods and data packs added.",
+	"description": "Add material rules to a dimension without replacing what other mods and data packs added.",
 	"authors": [
 		"digi"
 	],

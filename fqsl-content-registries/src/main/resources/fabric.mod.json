@@ -3,7 +3,7 @@
 	"id": "fqsl-content-registries",
 	"version": "${version}",
 	"name": "FQSL Content Registries",
-	"description": "Data driven flammability, sculk sensor frequencies and enchanting table boosters.",
+	"description": "Set flammability, sculk sensor frequencies and enchanting table boosters from data packs.",
 	"authors": [
 		"digi"
 	],

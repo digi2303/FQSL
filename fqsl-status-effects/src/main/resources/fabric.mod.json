@@ -3,7 +3,7 @@
 	"id": "fqsl-status-effects",
 	"version": "${version}",
 	"name": "FQSL Status Effects",
-	"description": "Know why a status effect was removed, and make effects that milk, totems or commands can't remove.",
+	"description": "See why a status effect was removed, and make effects that milk, totems or commands can't remove.",
 	"authors": [
 		"digi"
 	],
