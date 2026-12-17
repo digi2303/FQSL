@@ -98,6 +98,26 @@ Two diamond blocks around a table now count as 15 bookshelves, which is the maxi
 }
 ```
 
+### Keeping a block vanilla
+
+Each attachment has a filter tag. A block in it gets no value from this module, so the game behaves as if this module weren't installed for that block. Keep cobblestone from burning, whatever other packs set, with `data/fqsl/tags/block/filter/flammable.json`:
+
+```json
+{
+	"values": [
+		"minecraft:cobblestone"
+	]
+}
+```
+
+| Attachment | Filter tag |
+|---|---|
+| `FLAMMABLE` | block tag `fqsl:filter/flammable` |
+| `ENCHANTING_BOOSTER` | block tag `fqsl:filter/enchanting_booster` |
+| `SCULK_FREQUENCY` | game event tag `fqsl:filter/sculk_frequency` |
+
+See [Filtering entries](registry-entry-attachments.md#filtering-entries) for how filters work.
+
 ### Reading values
 
 The attachments are regular registry entry attachments, so you can read them anywhere:
@@ -125,5 +145,6 @@ See [Data formats](../data-formats.md#content-registries) for each file.
 - The flammable fields follow Mojang's names: QSL's `burn` is now `ignite_odds`, and QSL's `spread` is now `burn_odds`. The record components are `igniteOdds` and `burnOdds`.
 - `ENCHANTING_BOOSTERS` (`quilt:enchanting_boosters`) is now `ENCHANTING_BOOSTER` (`fqsl:enchanting_booster`) and takes a plain number. The `EnchantingBooster` interface and booster types are gone.
 - `SCULK_FREQUENCY` is new. QSL had no data driven sculk frequencies.
+- The filter tags are new. They come from an unmerged QSL pull request, so QSL never had them.
 - The compostable and fuel attachments are gone: in newer versions of Minecraft, items have `minecraft:compostable` and `minecraft:cooking_fuel` components, which you can set from code with Fabric's `DefaultItemComponentEvents`.
 - The flattenable, strippable, oxidizable and waxable attachments are gone. In newer versions of Minecraft, shovels, axes, hoes and honeycomb change blocks through the data driven `minecraft:block_transformer` registry, which Fabric's `BlockTransformerEvents` can modify from code. Oxidation stages are set with Fabric's `OxidizableBlocksRegistry`.

@@ -21,6 +21,7 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.SequencedMap;
+import java.util.Set;
 
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
@@ -32,6 +33,7 @@ import net.minecraft.tags.TagKey;
 public final class AttachmentValues<R, V> {
 	private final Map<R, V> entries = new IdentityHashMap<>();
 	private final SequencedMap<TagKey<R>, V> tags = new LinkedHashMap<>();
+	private final Set<R> warned = Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
 
 	public void put(R entry, V value) {
 		this.entries.put(entry, value);
@@ -40,6 +42,10 @@ public final class AttachmentValues<R, V> {
 	public void put(TagKey<R> tag, V value) {
 		this.tags.remove(tag);
 		this.tags.put(tag, value);
+	}
+
+	public boolean markWarned(R entry) {
+		return this.warned.add(entry);
 	}
 
 	public void clear() {

@@ -74,6 +74,10 @@ public final class AttachmentLoader extends SimpleReloadListener<List<Attachment
 	@Override
 	protected void apply(List<Loaded<?, ?>> prepared, PreparableReloadListener.SharedState state) {
 		prepared.forEach(Loaded::apply);
+
+		if (this.packType == PackType.CLIENT_RESOURCES && AttachmentRegistry.tagsLoaded()) {
+			prepared.forEach(loaded -> loaded.attachment().warnAboutFilteredValues());
+		}
 	}
 
 	public static Identifier file(RegistryEntryAttachment<?, ?> attachment) {
@@ -143,7 +147,13 @@ public final class AttachmentLoader extends SimpleReloadListener<List<Attachment
 
 		Identifier id = Identifier.parse(key);
 
-		attachment.registry().getOptional(id).ifPresentOrElse(entry -> values.put(entry, value), () -> {
+		attachment.registry().getOptional(id).ifPresentOrElse(entry -> {
+			if (attachment.accepts(entry)) {
+				values.put(entry, value);
+			} else {
+				LOGGER.warn("Ignoring the value for {} in {}: the validator of {} rejects it", id, source, attachment);
+			}
+		}, () -> {
 			if (required) {
 				LOGGER.warn("Unknown entry {} in {}. Mark it \"required\": false if it comes from an optional mod.", id, source);
 			}

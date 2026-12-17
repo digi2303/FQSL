@@ -94,7 +94,7 @@ public record AttachmentSyncPayload(List<Synced<?, ?>> attachments) implements C
 
 	public record Synced<R, V>(RegistryEntryAttachmentImpl<R, V> attachment, AttachmentValues<R, V> values) {
 		static <R, V> Synced<R, V> of(RegistryEntryAttachmentImpl<R, V> attachment) {
-			return new Synced<>(attachment, attachment.dataValues());
+			return new Synced<>(attachment, attachment.dataValuesToSync());
 		}
 
 		static <R, V> Synced<R, V> read(RegistryEntryAttachmentImpl<R, V> attachment, RegistryFriendlyByteBuf buf) {

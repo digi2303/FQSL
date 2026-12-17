@@ -13,6 +13,10 @@
 			"value": 4
 		},
 		{
+			"id": "minecraft:gravel",
+			"value": 3
+		},
+		{
 			"id": "othermod:heavy_block",
 			"value": 99,
 			"required": false

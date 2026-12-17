@@ -21,16 +21,20 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
 
 import com.digi.fqsl.attachment.api.RegistryEntryAttachment;
 
 public final class ExampleAttachments implements ModInitializer {
+	public static final Identifier MORE_FILTERS = Identifier.fromNamespaceAndPath("example", "more_filters");
+
 	public static final RegistryEntryAttachment<Block, Integer> WEIGHT = RegistryEntryAttachment
 			.intRangeBuilder(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath("example", "weight"), 0, 100)
 			.defaultValue(10)
@@ -39,6 +43,12 @@ public final class ExampleAttachments implements ModInitializer {
 	public static final RegistryEntryAttachment<Block, Integer> HARDNESS_LEVEL = RegistryEntryAttachment
 			.intBuilder(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath("example", "hardness_level"))
 			.side(RegistryEntryAttachment.Side.SERVER)
+			.build();
+
+	public static final RegistryEntryAttachment<Block, Integer> STRIP_TIME = RegistryEntryAttachment
+			.intBuilder(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath("example", "strip_time"))
+			.validator(block -> block.defaultBlockState().hasProperty(BlockStateProperties.AXIS))
+			.defaultValue(20)
 			.build();
 
 	public static final RegistryEntryAttachment<Block, Glow> GLOW = RegistryEntryAttachment
@@ -58,11 +68,11 @@ public final class ExampleAttachments implements ModInitializer {
 	public void onInitialize() {
 		WEIGHT.put(Blocks.STONE, 50);
 		WEIGHT.put(Blocks.DIRT, 1);
+		WEIGHT.put(Blocks.CLAY, 30);
 		LOUDNESS.put(GameEvent.EAT.value(), 5);
 
-		ResourceLoader.registerBuiltinPack(
-				Identifier.fromNamespaceAndPath("example", "replace_values"),
-				FabricLoader.getInstance().getModContainer("fqsl-registry-entry-attachments-testmod").orElseThrow(),
-				PackActivationType.ALWAYS_ENABLED);
+		ModContainer testmod = FabricLoader.getInstance().getModContainer("fqsl-registry-entry-attachments-testmod").orElseThrow();
+		ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("example", "replace_values"), testmod, PackActivationType.ALWAYS_ENABLED);
+		ResourceLoader.registerBuiltinPack(MORE_FILTERS, testmod, PackActivationType.NORMAL);
 	}
 }

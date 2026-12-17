@@ -16,6 +16,8 @@
  */
 package com.digi.fqsl.attachment.test;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -26,6 +28,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -99,6 +103,62 @@ public final class AttachmentTests {
 	}
 
 	@GameTest
+	public void validatorRejectsEntries(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.STRIP_TIME.get(Blocks.OAK_LOG), Optional.of(40), "oak log strip time");
+		helper.assertValueEqual(ExampleAttachments.STRIP_TIME.get(Blocks.BIRCH_LOG), Optional.of(20), "birch log default strip time");
+		helper.assertValueEqual(ExampleAttachments.STRIP_TIME.get(Blocks.STONE), Optional.empty(), "strip time of stone, which the validator rejects");
+		helper.assertFalse(ExampleAttachments.STRIP_TIME.entries().anyMatch(entry -> entry.entry() == Blocks.STONE), "Stone is listed though the validator rejects it");
+
+		try {
+			ExampleAttachments.STRIP_TIME.put(Blocks.DIRT, 10);
+		} catch (IllegalArgumentException expected) {
+			helper.succeed();
+			return;
+		}
+
+		helper.fail("A code value for an entry the validator rejects was accepted");
+	}
+
+	@GameTest
+	public void filterTagRemovesEveryValue(GameTestHelper helper) {
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.filterTag().location(), Identifier.fromNamespaceAndPath("example", "filter/weight"), "filter tag");
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.GRAVEL), Optional.empty(), "gravel weight from a data pack");
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.SPRUCE_LOG), Optional.empty(), "spruce log weight from a tag value");
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.CLAY), Optional.empty(), "clay weight from code");
+		helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.SAND), Optional.empty(), "sand weight from the default");
+		helper.assertFalse(ExampleAttachments.WEIGHT.entries().anyMatch(entry -> entry.entry() == Blocks.GRAVEL || entry.entry() == Blocks.CLAY), "Filtered entries are listed");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void filtersFollowTagReloads(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		PackRepository packs = server.getPackRepository();
+		List<String> selected = List.copyOf(packs.getSelectedIds());
+		String morePack = packs.getAvailableIds().stream()
+				.filter(id -> id.contains(ExampleAttachments.MORE_FILTERS.getPath()))
+				.findFirst()
+				.orElseThrow(() -> helper.assertionException(Component.literal("The more_filters pack isn't available")));
+
+		List<String> withoutMoreFilters = selected.stream().filter(id -> !id.equals(morePack)).toList();
+		List<String> withMoreFilters = new ArrayList<>(withoutMoreFilters);
+		withMoreFilters.add(morePack);
+
+		try {
+			server.reloadResources(withoutMoreFilters).join();
+			helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.COBBLESTONE), Optional.of(10), "cobblestone weight without the more_filters pack");
+			server.reloadResources(withMoreFilters).join();
+			helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.COBBLESTONE), Optional.empty(), "cobblestone weight once the filter tag has it");
+			server.reloadResources(withoutMoreFilters).join();
+			helper.assertValueEqual(ExampleAttachments.WEIGHT.get(Blocks.COBBLESTONE), Optional.of(10), "cobblestone weight after the filter tag dropped it");
+		} finally {
+			server.reloadResources(selected).join();
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
 	public void attachmentCanBeLookedUpById(GameTestHelper helper) {
 		Optional<RegistryEntryAttachment<Block, Integer>> found = RegistryEntryAttachment.get(ExampleAttachments.WEIGHT.registry(), ExampleAttachments.WEIGHT.id());
 		helper.assertValueEqual(found, Optional.of(ExampleAttachments.WEIGHT), "attachment");
@@ -134,7 +194,7 @@ public final class AttachmentTests {
 					.findFirst()
 					.orElseThrow(() -> helper.assertionException(Component.literal("The weight attachment wasn't synced")));
 
-			helper.assertValueEqual(weight.values().entries(), Map.of(Blocks.DIRT, 7, Blocks.OAK_LOG, 9), "synced entries");
+			helper.assertValueEqual(weight.values().entries(), Map.of(Blocks.DIRT, 7, Blocks.OAK_LOG, 9), "synced entries, without the filtered gravel");
 			helper.assertFalse(received.attachments().stream().anyMatch(synced -> synced.attachment() == ExampleAttachments.HARDNESS_LEVEL), "A server-only attachment was synced");
 		} finally {
 			buf.release();

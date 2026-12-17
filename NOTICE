@@ -8,6 +8,7 @@ Copyright 2021 The Quilt Project, licensed under the Apache License, Version 2.0
 It also includes work based on these Quilt Standard Libraries pull requests,
 which were never merged, licensed under the Apache License, Version 2.0:
 - #213 by xanderstuff (https://github.com/QuiltMC/quilt-standard-libraries/pull/213)
+- #260 by OroArmor (https://github.com/QuiltMC/quilt-standard-libraries/pull/260)
 
 Modifications to that code, and all other code in this product,
 are Copyright 2026 digi, licensed under the Apache License, Version 2.0.

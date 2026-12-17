@@ -42,6 +42,6 @@ public final class RegistryEntryAttachmentsInit implements ModInitializer {
 			}
 		});
 
-		CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> AttachmentRegistry.all().forEach(RegistryEntryAttachmentImpl::clearCache));
+		CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> AttachmentRegistry.onTagsLoaded());
 	}
 }

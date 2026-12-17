@@ -18,18 +18,54 @@ package com.digi.fqsl.attachment.test;
 
 import java.util.Optional;
 
+import io.netty.buffer.Unpooled;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+
+import com.digi.fqsl.attachment.impl.AttachmentSyncPayload;
 
 public final class ClientAttachmentTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Optional<Float> shine = context.computeOnClient(client -> ExampleAttachments.SHINE.get(Items.DIAMOND));
+		expect(shine, Optional.of(0.75F), "diamond shine from the resource pack");
 
-		if (!shine.equals(Optional.of(0.75F))) {
-			throw new AssertionError("Expected the resource pack value 0.75 for diamond shine, got " + shine);
+		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+			singleplayer.getConnection().waitForChunksDownload();
+			context.runOnClient(client -> checkFilteredValues());
+
+			context.runOnClient(client -> {
+				RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), client.level.registryAccess());
+
+				try {
+					AttachmentSyncPayload.CODEC.encode(buf, AttachmentSyncPayload.fromDataValues());
+					AttachmentSyncPayload.CODEC.decode(buf).apply();
+				} finally {
+					buf.release();
+				}
+
+				checkFilteredValues();
+			});
+		}
+	}
+
+	private static void checkFilteredValues() {
+		expect(ExampleAttachments.WEIGHT.get(Blocks.DIRT), Optional.of(7), "dirt weight");
+		expect(ExampleAttachments.WEIGHT.get(Blocks.GRAVEL), Optional.empty(), "weight of gravel, which the filter tag has");
+		expect(ExampleAttachments.WEIGHT.get(Blocks.SPRUCE_LOG), Optional.empty(), "weight of the spruce log, which the filter tag has");
+		expect(ExampleAttachments.SHINE.get(Items.DIAMOND), Optional.of(0.75F), "diamond shine in a world");
+		expect(ExampleAttachments.SHINE.get(Items.EMERALD), Optional.empty(), "shine of the emerald, which the filter tag has");
+	}
+
+	private static void expect(Optional<?> actual, Optional<?> expected, String what) {
+		if (!actual.equals(expected)) {
+			throw new AssertionError("Expected " + expected + " for the " + what + ", got " + actual);
 		}
 	}
 }

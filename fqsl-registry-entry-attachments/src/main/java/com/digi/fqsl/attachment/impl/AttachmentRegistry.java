@@ -32,6 +32,7 @@ import com.digi.fqsl.attachment.api.RegistryEntryAttachment;
 @ApiStatus.Internal
 public final class AttachmentRegistry {
 	private static final Map<Identifier, Map<Identifier, RegistryEntryAttachmentImpl<?, ?>>> ATTACHMENTS = new ConcurrentHashMap<>();
+	private static volatile boolean tagsLoaded;
 
 	private AttachmentRegistry() {
 	}
@@ -61,5 +62,17 @@ public final class AttachmentRegistry {
 
 	public static Stream<RegistryEntryAttachmentImpl<?, ?>> all() {
 		return ATTACHMENTS.values().stream().flatMap(attachments -> attachments.values().stream());
+	}
+
+	public static boolean tagsLoaded() {
+		return tagsLoaded;
+	}
+
+	public static void onTagsLoaded() {
+		tagsLoaded = true;
+		all().forEach(attachment -> {
+			attachment.clearCache();
+			attachment.warnAboutFilteredValues();
+		});
 	}
 }

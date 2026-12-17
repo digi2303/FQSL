@@ -18,6 +18,7 @@ package com.digi.fqsl.attachment.api;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.Codec;
@@ -81,6 +82,8 @@ public interface RegistryEntryAttachment<R, V> {
 
 	Side side();
 
+	TagKey<R> filterTag();
+
 	Optional<V> get(R entry);
 
 	Stream<Entry<R, V>> entries();
@@ -109,6 +112,7 @@ public interface RegistryEntryAttachment<R, V> {
 		private final Codec<V> codec;
 		private final StreamCodec<? super RegistryFriendlyByteBuf, V> streamCodec;
 		private DefaultValueProvider<R, V> defaultValue = entry -> null;
+		private Predicate<? super R> validator = entry -> true;
 		private Side side = Side.COMMON;
 
 		private Builder(Registry<R> registry, Identifier id, Codec<V> codec, StreamCodec<? super RegistryFriendlyByteBuf, V> streamCodec) {
@@ -128,13 +132,18 @@ public interface RegistryEntryAttachment<R, V> {
 			return this;
 		}
 
+		public Builder<R, V> validator(Predicate<? super R> validator) {
+			this.validator = Objects.requireNonNull(validator, "validator");
+			return this;
+		}
+
 		public Builder<R, V> side(Side side) {
 			this.side = side;
 			return this;
 		}
 
 		public RegistryEntryAttachment<R, V> build() {
-			RegistryEntryAttachmentImpl<R, V> attachment = new RegistryEntryAttachmentImpl<>(this.registry, this.id, this.codec, this.streamCodec, this.side, this.defaultValue);
+			RegistryEntryAttachmentImpl<R, V> attachment = new RegistryEntryAttachmentImpl<>(this.registry, this.id, this.codec, this.streamCodec, this.side, this.defaultValue, this.validator);
 			AttachmentRegistry.register(attachment);
 			return attachment;
 		}

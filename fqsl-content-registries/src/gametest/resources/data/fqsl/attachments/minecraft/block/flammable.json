@@ -4,6 +4,10 @@
 			"ignite_odds": 5,
 			"burn_odds": 20
 		},
+		"minecraft:cobblestone": {
+			"ignite_odds": 5,
+			"burn_odds": 20
+		},
 		"minecraft:glass": {
 			"ignite_odds": 0,
 			"burn_odds": 0

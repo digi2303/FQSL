@@ -1,5 +1,6 @@
 {
 	"values": {
-		"minecraft:diamond": 0.75
+		"minecraft:diamond": 0.75,
+		"minecraft:emerald": 0.5
 	}
 }

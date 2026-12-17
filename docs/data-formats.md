@@ -47,6 +47,16 @@ Path: `data/fqsl/attachments/minecraft/game_event/sculk_frequency.json`. Each va
 }
 ```
 
+### Content registry filter tags
+
+Blocks or game events in these tags get no value from this module, and keep their vanilla behavior. They use the [filter tag](#filter-tags) format.
+
+| Attachment | Tag file |
+|---|---|
+| Flammable | `data/fqsl/tags/block/filter/flammable.json` |
+| Enchanting booster | `data/fqsl/tags/block/filter/enchanting_booster.json` |
+| Sculk frequency | `data/fqsl/tags/game_event/filter/sculk_frequency.json` |
+
 ## Data callbacks
 
 Path: `data/<namespace>/<source namespace>/<source path>/<path>.json`, where the source is the id a mod passed to `DynamicEventCallbackSource.create`. Module: [Data Callbacks](modules/data-callbacks.md).
@@ -114,6 +124,19 @@ As an array, each element is an object:
 	"values": [
 		{ "id": "minecraft:oak_log", "value": 9 },
 		{ "id": "othermod:heavy_block", "value": 99, "required": false }
+	]
+}
+```
+
+### Filter tags
+
+Path: `data/<namespace>/tags/<registry path>/filter/<attachment path>.json`, a regular tag file in the attachment's registry. The tag for attachment `example:weight` on blocks is `example:filter/weight`. Entries in it get no value from the attachment.
+
+```json
+{
+	"values": [
+		"minecraft:gravel",
+		"#minecraft:sand"
 	]
 }
 ```

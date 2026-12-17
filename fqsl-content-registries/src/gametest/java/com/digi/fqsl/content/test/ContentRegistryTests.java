@@ -16,6 +16,8 @@
  */
 package com.digi.fqsl.content.test;
 
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -32,6 +34,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.vibrations.VibrationSystem;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+
+import com.digi.fqsl.content.api.BlockContentRegistries;
 
 public final class ContentRegistryTests {
 	private static final BlockPos FIRE = new BlockPos(3, 3, 3);
@@ -52,6 +56,13 @@ public final class ContentRegistryTests {
 	@GameTest
 	public void dataPackBeatsFabricFlammableRegistry(GameTestHelper helper) {
 		helper.assertFalse(burnsNextToFire(helper, Blocks.GLASS.defaultBlockState()), "Glass should not burn: the data pack sets its odds to 0");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void filterTagIgnoresFlammableValue(GameTestHelper helper) {
+		helper.assertValueEqual(BlockContentRegistries.FLAMMABLE.get(Blocks.COBBLESTONE), Optional.empty(), "cobblestone flammable value");
+		helper.assertFalse(burnsNextToFire(helper, Blocks.COBBLESTONE.defaultBlockState()), "Cobblestone should not burn: it's in #fqsl:filter/flammable");
 		helper.succeed();
 	}
 
