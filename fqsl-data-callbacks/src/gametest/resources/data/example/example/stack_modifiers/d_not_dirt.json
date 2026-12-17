@@ -1,0 +1,11 @@
+{
+	"type": "example:log",
+	"message": "not dirt",
+	"condition": {
+		"type": "fqsl:or",
+		"values": [
+			{"type": "fqsl:never"},
+			{"type": "fqsl:not", "value": {"type": "example:is_item", "item": "minecraft:dirt"}}
+		]
+	}
+}

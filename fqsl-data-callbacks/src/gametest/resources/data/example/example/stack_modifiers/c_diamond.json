@@ -1,0 +1,11 @@
+{
+	"type": "example:log",
+	"message": "diamond",
+	"condition": {
+		"type": "fqsl:and",
+		"values": [
+			{"type": "example:is_item", "item": "minecraft:diamond"},
+			{"type": "fqsl:not", "value": {"type": "fqsl:never"}}
+		]
+	}
+}

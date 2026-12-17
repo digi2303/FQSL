@@ -64,3 +64,5 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.crash.api.CrashReportEvents` | `com.digi.fqsl.crash.api.CrashReportEvents` |
 | `events`, `client_events`, `server_events` entrypoints | `fqsl:events`, `fqsl:client_events`, `fqsl:server_events` |
 | `org.quiltmc.qsl.base.api.event.ListenerPhase` | `com.digi.fqsl.entrypoint.api.ListenerPhase` |
+| `org.quiltmc.qsl.data.callback.api.CodecAware`, `CodecMap`, `DynamicEventCallbackSource` | `com.digi.fqsl.datacallback.api.CodecAware`, `CodecMap`, `DynamicEventCallbackSource` |
+| `org.quiltmc.qsl.data.callback.api.predicate.*` | `com.digi.fqsl.datacallback.api.predicate.*` |

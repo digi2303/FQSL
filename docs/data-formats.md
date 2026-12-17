@@ -101,3 +101,36 @@ Path: `data/<namespace>/fqsl/material_rule_addition/<path>.json`. Module: [Surfa
 	"rule": "example:red_sand_peaks"
 }
 ```
+
+## Data callbacks
+
+Path: `data/<namespace>/<source namespace>/<source path>/<path>.json`, where the source is the id a mod passed to `DynamicEventCallbackSource.create`. Module: [Data Callbacks](modules/data-callbacks.md).
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `type` | id | required | The listener type, registered by the mod that owns the event. |
+| `phase` | id | `fabric:default` | The event phase the listener runs in. |
+
+The other fields depend on the type. Built-in predicates, for fields a listener type reads as a predicate:
+
+| Type | Fields | Matches |
+|---|---|---|
+| `fqsl:always` | none | Everything |
+| `fqsl:never` | none | Nothing |
+| `fqsl:and` | `values`: list of predicates | When every predicate matches |
+| `fqsl:or` | `values`: list of predicates | When any predicate matches |
+| `fqsl:not` | `value`: predicate | When the predicate doesn't match |
+
+```json
+{
+	"type": "example:log",
+	"message": "not dirt",
+	"condition": {
+		"type": "fqsl:or",
+		"values": [
+			{"type": "fqsl:never"},
+			{"type": "fqsl:not", "value": {"type": "example:is_item", "item": "minecraft:dirt"}}
+		]
+	}
+}
+```

@@ -22,6 +22,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Status Effects](modules/status-effects.md) | Know why a status effect was removed, and make effects that milk, totems or commands can't remove. |
 | [Crash Reports](modules/crash-reports.md) | Add your own details to crash reports. |
 | [Entrypoint Events](modules/entrypoint-events.md) | Register Fabric event listeners from fabric.mod.json, without code that registers them. |
+| [Data Callbacks](modules/data-callbacks.md) | Event listeners and predicates defined in data packs, with codecs for your own listener types. |
 
 ## More pages
 
