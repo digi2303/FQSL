@@ -17,7 +17,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Data Fixers](modules/datafixers.md) | Upgrade saved worlds when your mod renames blocks, items, entities or biomes. |
 | [Entity Spawn Data](modules/entity-spawn-data.md) | Send extra data with an entity, ready on the client before its first tick. |
 | [Entrypoint Events](modules/entrypoint-events.md) | Register Fabric event listeners by listing them in `fabric.mod.json`. |
-| [Item Extensions](modules/item-extensions.md) | Change what bows and crossbows shoot, make modded ones work like vanilla, and add recipe remainders and custom item settings. |
+| [Item Extensions](modules/item-extensions.md) | Change what bows, crossbows and tridents shoot, make modded ones work like vanilla, and add recipe remainders and custom item settings. |
 | [Multipart Entities](modules/multipart-entities.md) | Give entities several hitboxes, like the ender dragon. |
 | [Recipe API](modules/recipe-api.md) | Add, replace and remove recipes from code while data packs load. |
 | [Registry Entry Attachments](modules/registry-entry-attachments.md) | Attach data pack driven values to blocks, items and other registry entries. |

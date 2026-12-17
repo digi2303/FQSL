@@ -20,7 +20,7 @@ Where the others touch code that other mods often change too:
 |---|---|---|
 | Client Tags | `Holder.Reference.is(TagKey)` on the client | Mods that replace how tags are checked. Unmarked tags cost one map lookup per check. |
 | Data Fixers | How chunks, entities, players, stats and level data are loaded | Other data fixer libraries. FQSL only adds fixes for mods that register them, and keeps its version data next to vanilla's. |
-| Item Extensions | Bow and crossbow AI of skeletons, piglins and pillagers, and the furnace, brewing stand, smithing table, stonecutter and loom result slots | Mods that replace those mob goals or menus. Their code won't fire FQSL's events. |
+| Item Extensions | Bow, crossbow and trident AI of skeletons, piglins, pillagers and drowned, trident throws and rendering, and the furnace, brewing stand, smithing table, stonecutter and loom result slots | Mods that replace those mob goals, menus or the thrown trident renderer. Their code won't fire FQSL's events or draw trident appearances. |
 | Multipart Entities | Entity lookups in levels, the ender dragon's parts, and player and spear attacks | Mods that add their own multipart entities without `MultipartEntity`. |
 | Resource Loader | The pack list of every resource manager | Mods that also add packs while resource managers are built. Fabric API's own pack handling is left as it is. |
 | Status Effects | Effect removal, on top of Fabric API's effect events | FQSL fixes Fabric API reporting effects as removed when a listener kept them while all effects were cleared. |

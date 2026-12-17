@@ -9,6 +9,9 @@
 		"main": [
 			"com.digi.fqsl.item.test.ExampleItems"
 		],
+		"client": [
+			"com.digi.fqsl.item.test.ExampleItemsClient"
+		],
 		"fabric-gametest": [
 			"com.digi.fqsl.item.test.ItemExtensionTests"
 		],

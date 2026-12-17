@@ -24,15 +24,18 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TridentItem;
 
 @ApiStatus.Internal
 public final class RangedWeapons {
 	private RangedWeapons() {
 	}
 
-	// Vanilla checks for the bow and crossbow items by identity, which leaves out every modded subclass.
+	// Vanilla checks for the bow, crossbow and trident items by identity, which leaves out every modded subclass.
 	public static boolean isSubclassOf(ItemStack stack, Object item) {
-		return item == Items.BOW && stack.getItem() instanceof BowItem || item == Items.CROSSBOW && stack.getItem() instanceof CrossbowItem;
+		return item == Items.BOW && stack.getItem() instanceof BowItem
+				|| item == Items.CROSSBOW && stack.getItem() instanceof CrossbowItem
+				|| item == Items.TRIDENT && stack.getItem() instanceof TridentItem;
 	}
 
 	public static boolean isHoldingSubclassOf(LivingEntity entity, Item item) {

@@ -3,7 +3,7 @@
 	"id": "fqsl-item-extensions",
 	"version": "${version}",
 	"name": "FQSL Item Extensions",
-	"description": "Change what bows and crossbows shoot, make modded ones work like vanilla, and add recipe remainders and custom item settings.",
+	"description": "Change what bows, crossbows and tridents shoot, make modded ones work like vanilla, and add recipe remainders and custom item settings.",
 	"authors": [
 		"digi"
 	],
@@ -14,6 +14,11 @@
 	},
 	"license": "Apache-2.0",
 	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"com.digi.fqsl.item.impl.client.ItemExtensionsClientInit"
+		]
+	},
 	"mixins": [
 		"fqsl-item-extensions.mixins.json"
 	],
@@ -23,7 +28,9 @@
 		"java": ">=25",
 		"fabric-api-base": "*",
 		"fabric-item-api-v1": "*",
-		"fqsl-base": "*"
+		"fabric-rendering-v1": "*",
+		"fqsl-base": "*",
+		"fqsl-entity-spawn-data": "*"
 	},
 	"custom": {
 		"modmenu": {

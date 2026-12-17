@@ -7,6 +7,8 @@
 		"AbstractSkeletonMixin",
 		"BrewingStandBlockEntityMixin",
 		"CrossbowAttackMixin",
+		"DrownedMixin",
+		"DrownedTridentAttackGoalMixin",
 		"ItemMixin",
 		"ItemPropertiesMixin",
 		"LoomResultSlotMixin",
@@ -18,14 +20,18 @@
 		"RangedBowAttackGoalMixin",
 		"RangedCrossbowAttackGoalMixin",
 		"SmithingMenuMixin",
-		"StonecutterResultSlotMixin"
+		"StonecutterResultSlotMixin",
+		"ThrownTridentMixin",
+		"TridentItemMixin"
 	],
 	"client": [
 		"client.AbstractClientPlayerMixin",
 		"client.AbstractSkeletonRendererMixin",
 		"client.AvatarRendererMixin",
+		"client.DrownedRendererMixin",
 		"client.FirstPersonHandsAndItemsMixin",
-		"client.FirstPersonHandsAndItemsRendererMixin"
+		"client.FirstPersonHandsAndItemsRendererMixin",
+		"client.ThrownTridentRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

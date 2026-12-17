@@ -30,6 +30,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TridentItem;
 
 import net.fabricmc.api.ModInitializer;
 
@@ -49,6 +50,11 @@ public final class ExampleItems implements ModInitializer {
 			.recipeRemainder((consumed, location) -> location == RecipeRemainderLocation.CRAFTING || location == RecipeRemainderLocation.LOOM_DYE ? new ItemStackTemplate(Items.GLASS_BOTTLE) : null));
 	public static final Item WAND = register("wand", Item::new, new Item.Properties().customSetting(MAX_CHARGES, 3));
 	public static final Item WHETSTONE = register("whetstone", Whetstone::new, new Item.Properties().durability(16));
+	public static final Item STORM_TRIDENT = register("storm_trident", StormTrident::new, new Item.Properties()
+			.durability(250)
+			.attributes(TridentItem.createAttributes())
+			.component(DataComponents.TOOL, TridentItem.createToolProperties())
+			.enchantable(1));
 
 	// Leaves a different vanilla item behind in each location, so tests can tell where a remainder came from.
 	public static final Map<RecipeRemainderLocation, Item> PROBE_REMAINDERS = Map.of(
