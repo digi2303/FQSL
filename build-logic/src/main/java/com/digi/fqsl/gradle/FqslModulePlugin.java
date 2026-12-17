@@ -46,9 +46,14 @@ public final class FqslModulePlugin implements Plugin<Project> {
 		project.getExtensions().create("fqsl", FqslModuleExtension.class, project, fabricApi);
 
 		if (project.file("src/gametest").isDirectory()) {
+			// Only launch the server or client test run when the testmod has tests for it.
+			String testMod = project.getProviders().fileContents(project.getLayout().getProjectDirectory().file("src/gametest/resources/fabric.mod.json")).getAsText().get();
+
 			fabricApi.configureTests(tests -> {
 				tests.getCreateSourceSet().set(true);
 				tests.getModId().set(project.getName() + "-testmod");
+				tests.getEnableGameTests().set(testMod.contains("\"fabric-gametest\""));
+				tests.getEnableClientGameTests().set(testMod.contains("\"fabric-client-gametest\""));
 			});
 
 			FqslModuleExtension.addFabricApiModules(project, fabricApi, "gametestImplementation", "fabric-gametest-api-v1", "fabric-client-gametest-api-v1");

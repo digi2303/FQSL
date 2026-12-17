@@ -14,4 +14,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew build runGametest
+      - run: ./gradlew build runGameTest
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
+      # Each client renders in software, so the clients run one at a time.
+      - run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" ./gradlew runClientGameTest --no-parallel
