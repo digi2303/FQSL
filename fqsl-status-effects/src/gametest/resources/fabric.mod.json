@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-status-effects-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Status Effects Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.effect.test.ExampleEffects"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.effect.test.StatusEffectTests"
+		]
+	},
+	"depends": {
+		"fqsl-status-effects": "*"
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-status-effects",
+	"version": "${version}",
+	"name": "FQSL Status Effects",
+	"description": "Know why a status effect was removed, and make effects that milk, totems or commands can't remove.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.effect.impl.StatusEffectsInit"
+		]
+	},
+	"mixins": [
+		"fqsl-status-effects.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-entity-events-v1": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		},
+		"loom:injected_interfaces": {
+			"net/minecraft/world/effect/MobEffect": [
+				"com/digi/fqsl/effect/api/FqslMobEffect"
+			]
+		}
+	}
+}

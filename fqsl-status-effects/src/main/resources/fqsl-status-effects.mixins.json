@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.effect.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ConsumableMixin",
+		"DeathProtectionMixin",
+		"EffectCommandsMixin",
+		"LivingEntityMixin",
+		"MobEffectMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

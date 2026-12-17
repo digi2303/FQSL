@@ -19,6 +19,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Item Extensions](modules/item-extensions.md) | Projectile events, modded bows and crossbows that work like vanilla ones, recipe remainders for every workstation, and custom item settings. |
 | [Block Entities](modules/block-entities.md) | Send a block entity's data to the players who can see it with one call. |
 | [Resource Loader](modules/resource-loader.md) | Add resource packs and data packs from code, built in memory, and run code around client resource reloads. |
+| [Status Effects](modules/status-effects.md) | Know why a status effect was removed, and make effects that milk, totems or commands can't remove. |
 
 ## More pages
 
