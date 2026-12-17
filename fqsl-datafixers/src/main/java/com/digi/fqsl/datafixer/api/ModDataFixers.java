@@ -16,14 +16,21 @@
  */
 package com.digi.fqsl.datafixer.api;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import com.mojang.datafixers.DataFixUtils;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.datafixers.DataFixerBuilder;
 import com.mojang.datafixers.schemas.Schema;
+import com.mojang.datafixers.types.templates.TypeTemplate;
 import com.mojang.serialization.Dynamic;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.datafix.DataFixers;
 
 import com.digi.fqsl.datafixer.impl.ModDataFixersImpl;
@@ -37,8 +44,20 @@ public final class ModDataFixers {
 	}
 
 	public static Schema createBaseSchema(DataFixerBuilder builder) {
+		return createBaseSchema(builder, List.of());
+	}
+
+	public static Schema createBaseSchema(DataFixerBuilder builder, Collection<Identifier> entities) {
 		Schema vanilla = DataFixers.getDataFixer().getSchema(DataFixUtils.makeKey(ModDataFixersImpl.currentVanillaVersion()));
-		return builder.addSchema(0, (version, parent) -> new Schema(version, vanilla));
+		List<String> entityIds = entities.stream().map(Identifier::toString).toList();
+		return builder.addSchema(0, (version, parent) -> new Schema(version, vanilla) {
+			@Override
+			public Map<String, Supplier<TypeTemplate>> registerEntities(Schema schema) {
+				Map<String, Supplier<TypeTemplate>> types = super.registerEntities(schema);
+				entityIds.forEach(id -> schema.registerSimple(types, id));
+				return types;
+			}
+		});
 	}
 
 	public static int getModDataVersion(CompoundTag tag, String modId) {

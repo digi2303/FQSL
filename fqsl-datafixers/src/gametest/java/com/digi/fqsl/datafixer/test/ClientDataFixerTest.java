@@ -23,6 +23,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -36,6 +37,8 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -57,6 +60,7 @@ public final class ClientDataFixerTest implements FabricClientGameTest {
 		TestWorldSave save;
 		BlockPos lampPos;
 		BlockPos chestPos;
+		UUID wisp;
 
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 			save = singleplayer.getWorldSave();
@@ -72,13 +76,15 @@ public final class ClientDataFixerTest implements FabricClientGameTest {
 			});
 			lampPos = positions[0];
 			chestPos = positions[1];
+			wisp = singleplayer.getServer().computeOnServer(server -> ExampleDataFixers.WILL_O_WISP.spawn(server.overworld(), lampPos.west(4), EntitySpawnReason.COMMAND).getUUID());
 		}
 
 		// Turn the save into one written before the rename, at mod data version 0.
-		int changedChunks = rewriteChunks(save.getSaveDirectory(), ClientDataFixerTest::downgrade);
+		int changedChunks = rewriteChunks(save.getSaveDirectory(), "region", ClientDataFixerTest::downgrade);
+		int changedEntityChunks = rewriteChunks(save.getSaveDirectory(), "entities", ClientDataFixerTest::downgrade);
 
-		if (changedChunks == 0) {
-			throw new AssertionError("No saved chunk contained the lamp or the gem, so there was nothing to fix");
+		if (changedChunks == 0 || changedEntityChunks == 0) {
+			throw new AssertionError("No saved chunk contained the lamp, the gem or the wisp, so there was nothing to fix");
 		}
 
 		try (TestSingleplayerContext singleplayer = save.open()) {
@@ -98,9 +104,25 @@ public final class ClientDataFixerTest implements FabricClientGameTest {
 
 				level.setBlockAndUpdate(lampPos.above(), Blocks.STONE.defaultBlockState());
 			});
+
+			for (int tick = 0; singleplayer.getServer().computeOnServer(server -> server.overworld().getEntity(wisp) == null); tick++) {
+				if (tick > 200) {
+					throw new AssertionError("The old wisp never loaded");
+				}
+
+				context.waitTick();
+			}
+
+			singleplayer.getServer().runOnServer(server -> {
+				Entity loaded = server.overworld().getEntity(wisp);
+
+				if (loaded.getType() != ExampleDataFixers.WILL_O_WISP) {
+					throw new AssertionError("The old wisp should load as a will-o'-wisp, got " + loaded.getType());
+				}
+			});
 		}
 
-		rewriteChunks(save.getSaveDirectory(), chunk -> {
+		rewriteChunks(save.getSaveDirectory(), "region", chunk -> {
 			if (containsString(chunk, ExampleDataFixers.LAMP_ID.toString()) && ModDataFixers.getModDataVersion(chunk, ExampleDataFixers.MOD_ID) != ExampleDataFixers.DATA_VERSION) {
 				throw new AssertionError("A chunk saved after fixing should store mod data version " + ExampleDataFixers.DATA_VERSION);
 			}
@@ -110,7 +132,7 @@ public final class ClientDataFixerTest implements FabricClientGameTest {
 	}
 
 	private static @Nullable CompoundTag downgrade(CompoundTag chunk) {
-		if (!containsString(chunk, ExampleDataFixers.LAMP_ID.toString()) && !containsString(chunk, ExampleDataFixers.GEM_ID.toString())) {
+		if (Stream.of(ExampleDataFixers.LAMP_ID, ExampleDataFixers.GEM_ID, ExampleDataFixers.WISP_ID).noneMatch(id -> containsString(chunk, id.toString()))) {
 			return null;
 		}
 
@@ -125,6 +147,7 @@ public final class ClientDataFixerTest implements FabricClientGameTest {
 		return switch (tag) {
 			case StringTag(String value) when value.equals(ExampleDataFixers.LAMP_ID.toString()) -> StringTag.valueOf(ExampleDataFixers.OLD_LAMP.toString());
 			case StringTag(String value) when value.equals(ExampleDataFixers.GEM_ID.toString()) -> StringTag.valueOf(ExampleDataFixers.OLD_GEM.toString());
+			case StringTag(String value) when value.equals(ExampleDataFixers.WISP_ID.toString()) -> StringTag.valueOf(ExampleDataFixers.OLD_WISP.toString());
 			case CompoundTag compound -> {
 				CompoundTag renamed = new CompoundTag();
 				compound.keySet().forEach(key -> renamed.put(key, rename(compound.get(key))));
@@ -155,9 +178,9 @@ public final class ClientDataFixerTest implements FabricClientGameTest {
 		};
 	}
 
-	private static int rewriteChunks(Path saveDirectory, Function<CompoundTag, @Nullable CompoundTag> rewrite) {
-		Path regionDirectory = saveDirectory.resolve("dimensions/minecraft/overworld/region");
-		RegionStorageInfo info = new RegionStorageInfo(saveDirectory.getFileName().toString(), Level.OVERWORLD, "chunk");
+	private static int rewriteChunks(Path saveDirectory, String folder, Function<CompoundTag, @Nullable CompoundTag> rewrite) {
+		Path regionDirectory = saveDirectory.resolve("dimensions/minecraft/overworld").resolve(folder);
+		RegionStorageInfo info = new RegionStorageInfo(saveDirectory.getFileName().toString(), Level.OVERWORLD, folder);
 		int changed = 0;
 
 		try (Stream<Path> files = Files.list(regionDirectory)) {

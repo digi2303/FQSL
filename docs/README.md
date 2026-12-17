@@ -14,7 +14,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Content Registries](modules/content-registries.md) | Set flammability, sculk sensor frequencies and enchanting table boosters from data packs. |
 | [Crash Reports](modules/crash-reports.md) | Add your own details to crash reports. |
 | [Data Callbacks](modules/data-callbacks.md) | Let data packs add listeners to your events, with predicates and codecs for your own listener types. |
-| [Data Fixers](modules/datafixers.md) | Upgrade saved worlds when your mod renames blocks, items or biomes. |
+| [Data Fixers](modules/datafixers.md) | Upgrade saved worlds when your mod renames blocks, items, entities or biomes. |
 | [Entity Spawn Data](modules/entity-spawn-data.md) | Send extra data with an entity, ready on the client before its first tick. |
 | [Entrypoint Events](modules/entrypoint-events.md) | Register Fabric event listeners by listing them in `fabric.mod.json`. |
 | [Item Extensions](modules/item-extensions.md) | Change what bows and crossbows shoot, make modded ones work like vanilla, and add recipe remainders and custom item settings. |

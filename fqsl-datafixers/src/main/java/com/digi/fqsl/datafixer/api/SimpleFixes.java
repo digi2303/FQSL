@@ -17,8 +17,10 @@
 package com.digi.fqsl.datafixer.api;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.UnaryOperator;
 
 import com.mojang.datafixers.DataFixerBuilder;
@@ -29,6 +31,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.datafix.fixes.ItemRenameFix;
 import net.minecraft.util.datafix.fixes.NamespacedTypeRenameFix;
 import net.minecraft.util.datafix.fixes.References;
+import net.minecraft.util.datafix.fixes.SimplestEntityRenameFix;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
 
 import com.digi.fqsl.datafixer.impl.BlockStateFix;
@@ -53,6 +56,26 @@ public final class SimpleFixes {
 
 	public static void addBiomeRenameFix(DataFixerBuilder builder, String name, Map<Identifier, Identifier> renames, Schema schema) {
 		builder.addFixer(new NamespacedTypeRenameFix(schema, name, References.BIOME, renamer(renames)));
+	}
+
+	public static void addEntityRenameFix(DataFixerBuilder builder, String name, Map<Identifier, Identifier> renames, Schema schema) {
+		Set<?> knownEntities = schema.findChoiceType(References.ENTITY).types().keySet();
+
+		renames.forEach((from, to) -> {
+			for (Identifier entity : List.of(from, to)) {
+				if (!knownEntities.contains(entity.toString())) {
+					throw new IllegalArgumentException("Can't add " + name + ": the schema doesn't know the entity " + entity + ". Pass every entity id your mod has used to ModDataFixers.createBaseSchema.");
+				}
+			}
+		});
+
+		UnaryOperator<String> renamer = renamer(renames);
+		builder.addFixer(new SimplestEntityRenameFix(name, schema, false) {
+			@Override
+			protected String rename(String entity) {
+				return renamer.apply(entity);
+			}
+		});
 	}
 
 	public static void addBlockPropertyRenameFix(DataFixerBuilder builder, String name, Identifier block, String oldProperty, String newProperty, Schema schema) {
