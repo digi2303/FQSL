@@ -6,7 +6,7 @@ Vanilla only sends a fixed set of fields when an entity spawns. Synched entity d
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-entity-spawn-data:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-entity-spawn-data:1.1.0+26.4")
 }
 ```
 

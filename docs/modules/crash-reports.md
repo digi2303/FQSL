@@ -6,7 +6,7 @@ When the game crashes in your code, the report shows vanilla's view of what happ
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-crash-reports:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-crash-reports:1.1.0+26.4")
 }
 ```
 

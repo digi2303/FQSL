@@ -6,7 +6,7 @@ Vanilla only sends block entity data when a chunk loads, or when something calls
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-block-entities:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-block-entities:1.1.0+26.4")
 }
 ```
 

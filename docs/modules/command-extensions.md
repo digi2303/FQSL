@@ -6,7 +6,7 @@ In vanilla, every argument type is sent to clients as part of the command tree. 
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-command-extensions:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-command-extensions:1.1.0+26.4")
 }
 ```
 

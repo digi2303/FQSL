@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-	implementation("com.digi.fqsl:fqsl:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl:1.1.0+26.4")
 }
 ```
 

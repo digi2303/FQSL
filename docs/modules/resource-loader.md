@@ -6,7 +6,7 @@ Fabric API loads the files in your mod's `assets` and `data` folders, but those 
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-resource-loader:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-resource-loader:1.1.0+26.4")
 }
 ```
 

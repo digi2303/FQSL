@@ -10,7 +10,7 @@
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-item-extensions:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-item-extensions:1.1.0+26.4")
 }
 ```
 
@@ -204,6 +204,7 @@ Looms only take items in the `minecraft:loom_dyes` item tag, so the dye bottle i
 - To replace the projectile instead of changing it, override `createProjectile` in your weapon item. Skeleton and illusioner arrows don't go through it.
 - The first person, field of view and arm pose changes only happen on clients that have FQSL. Mob behavior only needs it on the server.
 - Drowned still spawn with vanilla tridents. To give them yours, change their equipment when they're added to the world, for example in Fabric's `ServerEntityEvents.ENTITY_LOAD`.
+- The event runs for player throws from inside `TridentItem.releaseUsing`. A trident item that overrides `releaseUsing` without calling `super` throws without it.
 - Dispensers don't throw tridents, and the projectile event doesn't run for them. A trident item with `.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE)` in its properties is dispensed like other projectiles, without the event.
 - Clients without FQSL draw every thrown trident as the vanilla one. The server always has the real stack.
 - Register thrown trident appearances while your mod initializes on the client. The trident renderer reads them once when it's built, and `register` throws after that, or when the item already has an appearance.

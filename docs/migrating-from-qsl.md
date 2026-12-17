@@ -179,6 +179,17 @@ See [Surface Rules](modules/surface-rules.md).
 | `SurfaceRuleContext.identifier()`, `resourceManager()` | `SurfaceRuleContext.settings()`, `registries()` |
 | `SurfaceRules.MaterialRule`, `SurfaceRules` | `MaterialRule`, `MaterialRules` |
 | `SurfaceRuleEvents.MODIFY_*_DATA`, `AddMaterialRuleCallback` | The `fqsl:material_rule_addition` registry |
+
+## Features from unmerged QSL pull requests
+
+These features were written for QSL but never merged, so no QSL release has them. FQSL includes work based on them, with its own API.
+
+| QSL pull request | FQSL |
+|---|---|
+| [#213](https://github.com/QuiltMC/quilt-standard-libraries/pull/213), entity renames, by xanderstuff | `SimpleFixes.addEntityRenameFix` and `ModDataFixers.createBaseSchema(builder, entities)`. See [Data Fixers](modules/datafixers.md#entity-renames). |
+| [#260](https://github.com/QuiltMC/quilt-standard-libraries/pull/260), attachment entry validators, by OroArmor | `RegistryEntryAttachment.Builder.validator` and the `<namespace>:filter/<path>` filter tags. See [Registry Entry Attachments](modules/registry-entry-attachments.md#filtering-entries). |
+| [#159](https://github.com/QuiltMC/quilt-standard-libraries/pull/159), trident API, by OroArmor | `TridentItem` support in `ProjectileWeaponEvents` and drowned, and `ThrownTridentAppearance` with the `fqsl:trident` special model. See [Item Extensions](modules/item-extensions.md#modded-tridents). |
+
 ## QSL modules with no FQSL module
 
 Fabric API already covers these QSL modules, so FQSL doesn't port them.

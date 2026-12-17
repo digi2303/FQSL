@@ -16,7 +16,7 @@ The `fqsl` artifact nests every module, the same way `fabric-api` does:
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl:1.1.0+26.4")
 }
 ```
 
@@ -24,7 +24,7 @@ If you only need one or two modules, depend on them directly. Each module brings
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-recipe-api:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-recipe-api:1.1.0+26.4")
 }
 ```
 
@@ -42,8 +42,8 @@ If you'd rather not make players install FQSL themselves, nest the modules you u
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-recipe-api:1.0.0+26.4")
-	include("com.digi.fqsl:fqsl-recipe-api:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-recipe-api:1.1.0+26.4")
+	include("com.digi.fqsl:fqsl-recipe-api:1.1.0+26.4")
 }
 ```
 

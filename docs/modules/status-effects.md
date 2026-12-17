@@ -6,7 +6,7 @@ Fabric API has events for effects being added and removed, but they don't say wh
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-status-effects:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-status-effects:1.1.0+26.4")
 }
 ```
 

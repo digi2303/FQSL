@@ -6,7 +6,7 @@ Fabric events only take listeners from code. If you want pack makers to change w
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-data-callbacks:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-data-callbacks:1.1.0+26.4")
 }
 ```
 

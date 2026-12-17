@@ -6,7 +6,7 @@ The client gets its tags from the server. When your mod is client side only, or 
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-client-tags:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-client-tags:1.1.0+26.4")
 }
 ```
 

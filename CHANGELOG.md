@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0+26.4
+
+Three features from QSL pull requests that were never merged, for Minecraft 26.4:
+
+- Data Fixers: entity rename fixes with `SimpleFixes.addEntityRenameFix`, and `ModDataFixers.createBaseSchema(builder, entities)` so fixes reach modded entities. Based on QSL pull request #213 by xanderstuff.
+- Registry Entry Attachments: entry filters, with a validator from code and a filter tag for packs. Content Registries gets filter tags for its three attachments. Based on QSL pull request #260 by OroArmor.
+- Item Extensions: modded tridents that work like vanilla ones. Player and drowned throws run `ProjectileWeaponEvents.MODIFY_PROJECTILE`, drowned throw modded tridents, clients get the thrown stack, and `ThrownTridentAppearance` and the `fqsl:trident` special model give a trident its own look. Based on QSL pull request #159 by OroArmor.
+
+Nothing from 1.0.0+26.4 changed, so mods built against it keep working.
+
 ## 1.0.0+26.4
 
 First release, for Minecraft 26.4. It brings these QSL features to Fabric, each as its own module:

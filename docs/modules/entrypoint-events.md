@@ -6,7 +6,7 @@ A mod with many listeners usually has an initializer full of `EVENT.register(...
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-entrypoint-events:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-entrypoint-events:1.1.0+26.4")
 }
 ```
 

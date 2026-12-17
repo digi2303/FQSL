@@ -4,7 +4,7 @@
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-surface-rules:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-surface-rules:1.1.0+26.4")
 }
 ```
 

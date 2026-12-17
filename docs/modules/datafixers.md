@@ -6,7 +6,7 @@ Minecraft upgrades old worlds with DataFixerUpper: every save records the data v
 
 ```kotlin
 dependencies {
-	implementation("com.digi.fqsl:fqsl-datafixers:1.0.0+26.4")
+	implementation("com.digi.fqsl:fqsl-datafixers:1.1.0+26.4")
 }
 ```
 
