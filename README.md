@@ -22,6 +22,20 @@ dependencies {
 
 Start at the [documentation index](docs/README.md). It lists every module with a page for each.
 
+## Building
+
+FQSL needs JDK 25. Build every module and run the server game tests with:
+
+```
+./gradlew build runGameTest
+```
+
+Each module with client tests also has a `runClientGameTest` task, which opens a game window:
+
+```
+./gradlew :fqsl-resource-loader:runClientGameTest
+```
+
 ## License
 
 Apache-2.0. FQSL contains code derived from QSL; see [NOTICE](NOTICE).
