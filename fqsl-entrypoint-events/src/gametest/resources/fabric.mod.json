@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-entrypoint-events-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Entrypoint Events Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.entrypoint.test.ExamplePhases"
+		],
+		"fqsl:events": [
+			"com.digi.fqsl.entrypoint.test.ExampleListeners",
+			"com.digi.fqsl.entrypoint.test.EarlyTickListener"
+		],
+		"fqsl:server_events": [
+			"com.digi.fqsl.entrypoint.test.ExampleServerListeners"
+		],
+		"fqsl:client_events": [
+			"com.digi.fqsl.entrypoint.test.ExampleClientListeners"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.entrypoint.test.EntrypointEventTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.entrypoint.test.ClientEntrypointEventTest"
+		]
+	},
+	"depends": {
+		"fqsl-entrypoint-events": "*"
+	}
+}

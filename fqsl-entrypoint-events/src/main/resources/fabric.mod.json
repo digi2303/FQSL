@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-entrypoint-events",
+	"version": "${version}",
+	"name": "FQSL Entrypoint Events",
+	"description": "Register Fabric event listeners from fabric.mod.json, without code that registers them.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.entrypoint.impl.EntrypointEventsInit"
+		],
+		"client": [
+			"com.digi.fqsl.entrypoint.impl.EntrypointEventsInit"
+		],
+		"server": [
+			"com.digi.fqsl.entrypoint.impl.EntrypointEventsInit"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}

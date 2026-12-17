@@ -21,6 +21,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Resource Loader](modules/resource-loader.md) | Add resource packs and data packs from code, built in memory, and run code around client resource reloads. |
 | [Status Effects](modules/status-effects.md) | Know why a status effect was removed, and make effects that milk, totems or commands can't remove. |
 | [Crash Reports](modules/crash-reports.md) | Add your own details to crash reports. |
+| [Entrypoint Events](modules/entrypoint-events.md) | Register Fabric event listeners from fabric.mod.json, without code that registers them. |
 
 ## More pages
 

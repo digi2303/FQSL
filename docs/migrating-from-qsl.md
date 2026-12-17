@@ -62,3 +62,5 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `QuiltStatusEffectExtensions.shouldRemove` | `MobEffect.shouldRemove`, from `com.digi.fqsl.effect.api.FqslMobEffect` |
 | `org.quiltmc.qsl.entity.effect.api.StatusEffectEvents` | Fabric API's `ServerMobEffectEvents`, with `EffectRemoval.currentReason()` |
 | `org.quiltmc.qsl.crash.api.CrashReportEvents` | `com.digi.fqsl.crash.api.CrashReportEvents` |
+| `events`, `client_events`, `server_events` entrypoints | `fqsl:events`, `fqsl:client_events`, `fqsl:server_events` |
+| `org.quiltmc.qsl.base.api.event.ListenerPhase` | `com.digi.fqsl.entrypoint.api.ListenerPhase` |
