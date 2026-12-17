@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.clienttag.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"client.HolderReferenceMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

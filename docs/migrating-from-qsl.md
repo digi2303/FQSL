@@ -66,3 +66,5 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.base.api.event.ListenerPhase` | `com.digi.fqsl.entrypoint.api.ListenerPhase` |
 | `org.quiltmc.qsl.data.callback.api.CodecAware`, `CodecMap`, `DynamicEventCallbackSource` | `com.digi.fqsl.datacallback.api.CodecAware`, `CodecMap`, `DynamicEventCallbackSource` |
 | `org.quiltmc.qsl.data.callback.api.predicate.*` | `com.digi.fqsl.datacallback.api.predicate.*` |
+| `QuiltTagKey.of(registry, id, TagType.CLIENT_ONLY)`, `TagType.CLIENT_FALLBACK` | `com.digi.fqsl.clienttag.api.client.ClientTagKeys.clientOnly`, `clientFallback` |
+| `org.quiltmc.qsl.tag.api.TagRegistry` | Fabric API's `ClientTags` |

@@ -23,6 +23,7 @@ New here? Read [Getting started](getting-started.md) first.
 | [Crash Reports](modules/crash-reports.md) | Add your own details to crash reports. |
 | [Entrypoint Events](modules/entrypoint-events.md) | Register Fabric event listeners from fabric.mod.json, without code that registers them. |
 | [Data Callbacks](modules/data-callbacks.md) | Event listeners and predicates defined in data packs, with codecs for your own listener types. |
+| [Client Tags](modules/client-tags.md) | Tags that the client reads from its own tag files, so ordinary tag checks work on servers without your mod. |
 
 ## More pages
 
