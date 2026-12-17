@@ -7,6 +7,11 @@
 	"authors": [
 		"digi"
 	],
+	"contact": {
+		"homepage": "https://github.com/digi2303/FQSL",
+		"sources": "https://github.com/digi2303/FQSL",
+		"issues": "https://github.com/digi2303/FQSL/issues"
+	},
 	"license": "Apache-2.0",
 	"environment": "*",
 	"mixins": [
