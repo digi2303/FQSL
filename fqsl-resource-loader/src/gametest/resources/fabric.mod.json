@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-resource-loader-testmod",
+	"version": "1.0.0",
+	"name": "FQSL Resource Loader Test Mod",
+	"license": "Apache-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.digi.fqsl.resource.test.ExamplePacks"
+		],
+		"client": [
+			"com.digi.fqsl.resource.test.ExamplePacksClient"
+		],
+		"fabric-gametest": [
+			"com.digi.fqsl.resource.test.ResourceLoaderTests"
+		],
+		"fabric-client-gametest": [
+			"com.digi.fqsl.resource.test.ClientResourceLoaderTest"
+		]
+	},
+	"depends": {
+		"fqsl-resource-loader": "*"
+	}
+}

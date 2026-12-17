@@ -52,3 +52,8 @@ FQSL keeps QSL's ideas and most of its API shape, but it's built on Fabric API a
 | `org.quiltmc.qsl.block.entity.api.QuiltBlockEntity` | `com.digi.fqsl.blockentity.api.SyncedBlockEntity` |
 | `QuiltBlockEntityType.addSupportedBlock` | Fabric API's `BlockEntityType.addValidBlock` |
 | `org.quiltmc.qsl.block.entity.api.QuiltBlockEntityTypeBuilder` | Vanilla's `BlockEntityType` constructor or Fabric's `FabricBlockEntityTypeBuilder` |
+| `org.quiltmc.qsl.resource.loader.api.InMemoryPack`, `MutablePack` | `com.digi.fqsl.resource.api.InMemoryPackResources` |
+| `ResourceLoader.getRegisterDefaultPackEvent`, `getRegisterTopPackEvent` | `com.digi.fqsl.resource.api.PackRegistrationEvents.defaultPacks`, `topPacks` |
+| `org.quiltmc.qsl.resource.loader.api.ResourceLoaderEvents` | Fabric API's `ServerLifecycleEvents.START_DATA_PACK_RELOAD`, `END_DATA_PACK_RELOAD` |
+| `org.quiltmc.qsl.resource.loader.api.client.ClientResourceLoaderEvents` | `com.digi.fqsl.resource.api.client.ClientResourceReloadEvents` |
+| `ResourceLoader.registerBuiltinPack`, `registerReloader` | Fabric API's `ResourceLoader.registerBuiltinPack`, `registerReloadListener` |

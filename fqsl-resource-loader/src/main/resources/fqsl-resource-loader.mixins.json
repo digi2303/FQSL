@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.digi.fqsl.resource.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"MultiPackResourceManagerMixin"
+	],
+	"client": [
+		"client.ReloadableResourceManagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "fqsl-resource-loader",
+	"version": "${version}",
+	"name": "FQSL Resource Loader",
+	"description": "Add resource packs and data packs from code, built in memory, and run code around client resource reloads.",
+	"authors": [
+		"digi"
+	],
+	"license": "Apache-2.0",
+	"environment": "*",
+	"mixins": [
+		"fqsl-resource-loader.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api-base": "*",
+		"fabric-resource-loader-v1": "*",
+		"fqsl-base": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [
+				"library"
+			],
+			"parent": {
+				"id": "fqsl",
+				"name": "Fabricated Quilt Standard Libraries",
+				"description": "Quilt Standard Libraries features that Fabric API doesn't have, rebuilt on top of Fabric API.",
+				"badges": [
+					"library"
+				]
+			}
+		}
+	}
+}
