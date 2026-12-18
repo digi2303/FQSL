@@ -36,6 +36,9 @@ public final class FqslModulePlugin implements Plugin<Project> {
 			mod.sourceSet("client");
 		});
 
+		String nativesDirectory = project.getLayout().getBuildDirectory().dir("natives").get().getAsFile().getAbsolutePath();
+		loom.getRuns().configureEach(run -> run.property("org.lwjgl.system.SharedLibraryExtractPath", nativesDirectory));
+
 		File classTweaker = project.file("src/main/resources/" + project.getName() + ".classtweaker");
 
 		if (classTweaker.isFile()) {
