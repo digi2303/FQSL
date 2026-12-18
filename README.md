@@ -20,26 +20,12 @@ dependencies {
 
 ## Documentation
 
-Start at the [documentation index](docs/README.md). It lists every module with a page for each.
+See the [documentation index](docs/README.md).
 
 ## Building
 
-FQSL needs JDK 25. Build every module and run the server game tests with:
-
 ```
-./gradlew build runGameTest
-```
-
-Each module with client tests also has a `runClientGameTest` task, which opens a game window:
-
-```
-./gradlew :fqsl-resource-loader:runClientGameTest
-```
-
-The build uses Minecraft 26.4.1. To build and test against 26.4 instead, pass its Minecraft and Fabric API versions:
-
-```
-./gradlew build runGameTest -Pfqsl.minecraft=26.4 -Pfqsl.fabricApi=0.169.4+26.4
+./gradlew build
 ```
 
 ## License
